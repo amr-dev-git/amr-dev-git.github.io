@@ -8,7 +8,8 @@ A single-file static developer portfolio built with a **developer codec** aesthe
 
 - **Live GitHub Sync** — Fetches public profile stats, repositories, and language distribution directly from the GitHub REST API with an offline snapshot fallback.
 - **Interactive Hero & Portrait** — Particle bitmap canvas (`AMR/DEV`, `CODEC`, `AI+OS`, `BUILD`) with pointer repulsion, motion toggle, and a `Codec 4-bit` / `Original` portrait pixelation toggle.
-- **Projects Index & Detail Views** — Searchable, filterable directory (`Original`, `Fork`, `TypeScript`, `Python`, `Kotlin`, `JavaScript`) plus dedicated project detail pages.
+- **Downloads & APK Hub (`#/downloads`)** — Pulls live GitHub Releases binaries (`.apk`, installers, zips) automatically and links to the external Tool Store (`amr-dev-website.vercel.app`).
+- **Projects Index & Detail Views** — Searchable, filterable directory (`Original`, `Fork`, `TypeScript`, `Python`, `Kotlin`, `JavaScript`) plus dedicated project detail pages with Releases links.
 - **Generative Codec Matrix** — Six interactive algorithmic pixel weaves (`Bayer Lattice`, `DCT Block`, `Scanline Gate`, `Chroma Cross`, `Frame Delta`, `Bitstream Step`) that shuffle on click.
 - **Stack & Quantisation Lab** — Overview of languages, runtimes, and domains paired with an interactive image quantisation sandbox.
 - **Activity & Allocation** — Language footprint matrix across public repositories, live stats strip, and recent update log.

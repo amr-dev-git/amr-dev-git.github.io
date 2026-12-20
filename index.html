@@ -494,7 +494,7 @@ button {
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
 
 .nav-desktop a {
@@ -1680,6 +1680,7 @@ input[type="range"] {
 
     <nav class="nav-desktop" aria-label="Main">
       <a href="#/projects" class="u-anim" data-nav="projects">Projects</a>
+      <a href="#/downloads" class="u-anim" data-nav="downloads">Downloads</a>
       <a href="#/stack" class="u-anim" data-nav="stack">Stack</a>
       <a href="#/activity" class="u-anim" data-nav="activity">Activity</a>
       <a href="#/badge" class="u-anim" data-nav="badge">Badge</a>
@@ -1699,6 +1700,7 @@ input[type="range"] {
     <ul class="mobile-nav-list">
       <li><a href="#/" data-mnav="home">Overview</a></li>
       <li><a href="#/projects" data-mnav="projects">Projects</a></li>
+      <li><a href="#/downloads" data-mnav="downloads">Downloads &amp; APKs</a></li>
       <li><a href="#/stack" data-mnav="stack">Stack</a></li>
       <li><a href="#/activity" data-mnav="activity">Activity</a></li>
       <li><a href="#/badge" data-mnav="badge">Badge Maker</a></li>
@@ -2298,6 +2300,7 @@ input[type="range"] {
             <div class="footer-col-body">
               <a href="#/">Overview</a>
               <a href="#/projects">Projects</a>
+              <a href="#/downloads">Downloads</a>
               <a href="#/stack">Stack</a>
               <a href="#/activity">Activity</a>
               <a href="#/badge">Badge Maker</a>
@@ -2308,7 +2311,7 @@ input[type="range"] {
             <p class="footer-col-title">Direct</p>
             <div class="footer-col-body">
               <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener noreferrer">github.com/${esc(PROFILE.username)}</a>
-              <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer">amr-dev-website.vercel.app</a>
+              <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer">Tool Store · vercel.app</a>
               <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>
             </div>
           </div>
@@ -2861,8 +2864,8 @@ input[type="range"] {
                 <p class="t-lead" style="color:var(--mist);">${esc(PROFILE.bio)}</p>
                 <div class="hero-cta-row">
                   <a href="#/projects" class="btn-primary">Explore projects</a>
-                  <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="text-link">Personal website</a>
-                  <a href="#/badge" class="text-link">Badge maker</a>
+                  <a href="#/downloads" class="text-link">Download tools &amp; APKs</a>
+                  <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="text-link">Tool Store ↗</a>
                 </div>
               </div>
             </div>
@@ -3223,7 +3226,8 @@ input[type="range"] {
 
               <div class="hero-cta-row" style="margin-top:var(--s5);">
                 <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Open on GitHub ↗</a>
-                ${repo.homepage ? `<a href="${esc(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live landing page ↗</a>` : ""}
+                <a href="${esc(repo.url)}/releases" target="_blank" rel="noopener noreferrer" class="btn-secondary">Releases &amp; Downloads ↗</a>
+                ${repo.homepage ? `<a href="${esc(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="text-link">Live landing page ↗</a>` : ""}
               </div>
             </div>
 
@@ -3803,10 +3807,17 @@ input[type="range"] {
               </div>
               <div class="connect-row">
                 <div>
-                  <div class="connect-row-label">Personal site</div>
+                  <div class="connect-row-label">Tool Store / APK Hub</div>
                   <div class="connect-row-val"><a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="u-anim">amr-dev-website.vercel.app</a></div>
                 </div>
-                <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="text-link">Visit ↗</a>
+                <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="text-link">Open Store ↗</a>
+              </div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">Direct Releases</div>
+                  <div class="connect-row-val"><a href="#/downloads" class="u-anim">Downloads &amp; GitHub Releases</a></div>
+                </div>
+                <a href="#/downloads" class="text-link">Browse →</a>
               </div>
             </div>
             <div>
@@ -3859,6 +3870,201 @@ input[type="range"] {
     `;
   }
 
+  // DOWNLOADS / TOOL HUB VIEW
+  const TOOL_DOWNLOADS = [
+    { slug: "ultron-android", name: "Ultron Android Assistant", repo: "Ultron-voice-AI-assistant", platform: "Android", format: "APK / Kotlin", summary: "Native local-first personal AI assistant built for responsive on-device Android workflows." },
+    { slug: "deskpilot", name: "DeskPilot", repo: "deskpilot", platform: "Windows", format: "Installer / TypeScript", summary: "Voice and vision AI co-pilot for Windows desktop control with safety checks and MCP server support." },
+    { slug: "aerodesk-pro", name: "AeroDesk Pro", repo: "AeroDesk-Pro", platform: "Windows", format: "Desktop / WebRTC", summary: "PC-to-PC remote desktop, window streaming, clipboard sync, and encrypted peer-to-peer file transfer." },
+    { slug: "open-ultron", name: "Open Ultron", repo: "OpenUltron", platform: "Windows", format: "Python / Local LLM", summary: "Local-first PC voice AI assistant with wake-word activation, neural-orb HUD, and Ollama support." },
+    { slug: "openmausbot", name: "OpenMausBot", repo: "OpenMausBot", platform: "Windows", format: "Desktop / TypeScript", summary: "Multi-agent desktop chat experience paired with a virtual machine environment bots can operate." },
+    { slug: "pwa-builder", name: "PWA Builder", repo: "pwa-builder", platform: "Web", format: "Web / PWA", summary: "Progressive Web App tooling, manifests, service worker templates, and installable web utilities." }
+  ];
+
+  const releaseCache = new Map();
+
+  function formatBytes(bytes) {
+    if (!bytes || bytes <= 0) return "";
+    if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+
+  async function fetchLatestRelease(repoName) {
+    if (releaseCache.has(repoName)) return releaseCache.get(repoName);
+    try {
+      const res = await fetch(`https://api.github.com/repos/${PROFILE.username}/${repoName}/releases?per_page=1`, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) {
+        const empty = { ok: false, tag: "", assets: [] };
+        releaseCache.set(repoName, empty);
+        return empty;
+      }
+      const list = await res.json();
+      const data = Array.isArray(list) && list.length > 0 ? list[0] : null;
+      if (!data) {
+        const empty = { ok: false, tag: "", assets: [] };
+        releaseCache.set(repoName, empty);
+        return empty;
+      }
+      const parsed = {
+        ok: true,
+        tag: data.tag_name || "latest",
+        url: data.html_url || `https://github.com/${PROFILE.username}/${repoName}/releases`,
+        assets: Array.isArray(data.assets) ? data.assets.map(a => ({
+          name: a.name,
+          url: a.browser_download_url,
+          size: a.size || 0
+        })) : []
+      };
+      releaseCache.set(repoName, parsed);
+      return parsed;
+    } catch {
+      const empty = { ok: false, tag: "", assets: [] };
+      releaseCache.set(repoName, empty);
+      return empty;
+    }
+  }
+
+  function renderDownloads(main) {
+    document.title = `Downloads & APKs — ${PROFILE.name}`;
+    let activePlatform = "All";
+    let disposed = false;
+
+    const platforms = ["All", "Android", "Windows", "Web"];
+
+    main.innerHTML = `
+      <section class="band" data-surface="signal">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4);">
+            <div style="max-width:640px;">
+              <p class="t-kicker" style="margin-bottom:8px;">Tools &amp; releases hub</p>
+              <h1 class="t-h1">Every tool, installer &amp; APK in one place.</h1>
+              <p class="t-lead" style="margin-top:var(--s3);">Direct downloads pulled live from GitHub Releases, plus quick access to the external Tool Store for packaged APKs and web utilities.</p>
+            </div>
+            <div class="hero-cta-row" style="margin-top:0;justify-content:flex-start;">
+              <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#090C11;color:#00D1E8;">Open Tool Store ↗</a>
+              <a href="${esc(PROFILE.github)}?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">All GitHub repos ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" data-surface="paper">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-bottom:var(--s4);margin-bottom:var(--s4);border-bottom:1px solid var(--line-light);" role="group" aria-label="Filter downloads by platform">
+            ${platforms.map(p => `
+              <button type="button" class="filter-btn" data-dl-filter="${p}" aria-pressed="${p === activePlatform ? "true" : "false"}">${p}</button>
+            `).join("")}
+          </div>
+          <p class="status-note" id="dl-sync-note" style="color:var(--steel);margin-bottom:var(--s4);">Checking live GitHub Releases for published APKs and installers...</p>
+          <div class="projects-grid" id="downloads-grid"></div>
+        </div>
+      </section>
+
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4);">
+            <div style="max-width:600px;">
+              <p class="t-kicker" style="margin-bottom:8px;">External download portal</p>
+              <h2 class="t-h2">Looking for the full Tool Store?</h2>
+              <p class="t-body" style="color:var(--mist);margin-top:8px;">Visit <span class="font-mono" style="color:var(--signal);">amr-dev-website.vercel.app</span> for direct tool listings, APK packages, and project web pages.</p>
+            </div>
+            <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit Tool Store ↗</a>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const gridEl = document.getElementById("downloads-grid");
+    const noteEl = document.getElementById("dl-sync-note");
+
+    const drawGrid = () => {
+      if (disposed || !gridEl) return;
+      const items = activePlatform === "All"
+        ? TOOL_DOWNLOADS
+        : TOOL_DOWNLOADS.filter(t => t.platform === activePlatform);
+
+      gridEl.innerHTML = items.map(t => {
+        const rel = releaseCache.get(t.repo);
+        const relUrl = (rel && rel.url) || `https://github.com/${PROFILE.username}/${t.repo}/releases`;
+        const repoUrl = `https://github.com/${PROFILE.username}/${t.repo}`;
+
+        let assetBlock = `<span class="font-mono" style="font-size:0.78rem;color:var(--steel);">Checking releases…</span>`;
+        if (rel) {
+          if (rel.ok && rel.assets.length) {
+            assetBlock = `
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+                ${rel.assets.slice(0, 3).map(a => `
+                  <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:8px 14px;font-size:0.8rem;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-align:left;justify-content:space-between;gap:10px;display:flex;">
+                    <span>${esc(a.name)}</span>
+                    ${a.size ? `<span class="font-mono" style="font-size:0.74rem;flex-shrink:0;opacity:0.85;">${formatBytes(a.size)} ↓</span>` : `<span aria-hidden="true">↓</span>`}
+                  </a>
+                `).join("")}
+              </div>
+              <div class="font-mono" style="font-size:0.74rem;color:var(--steel);margin-top:6px;">Latest tag: ${esc(rel.tag)}</div>
+            `;
+          } else {
+            assetBlock = `<div class="font-mono" style="font-size:0.76rem;color:var(--steel);">No binary release published yet — open Releases or source repo.</div>`;
+          }
+        }
+
+        return `
+          <article class="project-card" style="min-width:0;overflow:hidden;">
+            <div class="project-meta">
+              <span>${esc(t.platform)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${esc(t.format)}</span>
+              ${rel && rel.ok && rel.tag ? `<span aria-hidden="true">·</span><span>${esc(rel.tag)}</span>` : ""}
+            </div>
+            <h2 class="project-title">
+              <a href="#/projects/${esc(t.slug)}">${esc(t.name)}</a>
+            </h2>
+            <p class="project-desc">${esc(t.summary)}</p>
+            <div style="margin-bottom:var(--s3);min-width:0;">${assetBlock}</div>
+            <div class="project-foot">
+              <a href="${esc(relUrl)}" target="_blank" rel="noopener noreferrer">Releases page ↗</a>
+              <a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">Source repo ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    const syncFilterButtons = () => {
+      main.querySelectorAll("[data-dl-filter]").forEach(btn => {
+        const isActive = btn.getAttribute("data-dl-filter") === activePlatform;
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        btn.style.background = isActive ? "#090C11" : "transparent";
+        btn.style.color = isActive ? "#00D1E8" : "#090C11";
+        btn.style.borderColor = isActive ? "#090C11" : "var(--line-light)";
+      });
+    };
+
+    main.querySelectorAll("[data-dl-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activePlatform = btn.getAttribute("data-dl-filter");
+        syncFilterButtons();
+        drawGrid();
+      });
+    });
+
+    syncFilterButtons();
+    drawGrid();
+
+    Promise.all(TOOL_DOWNLOADS.map(t => fetchLatestRelease(t.repo))).then(results => {
+      if (disposed) return;
+      const withAssets = results.filter(r => r && r.ok && r.assets.length > 0).length;
+      if (noteEl) {
+        noteEl.textContent = withAssets > 0
+          ? `Live GitHub Releases synced — ${withAssets} tool${withAssets === 1 ? "" : "s"} currently have downloadable binaries.`
+          : "Live GitHub Releases checked. Publish an APK/installer under a repo's Releases tab to enable 1-click download here automatically.";
+      }
+      drawGrid();
+    });
+
+    state.routeCleanup.push(() => { disposed = true; });
+  }
+
   // Hash Router (GitHub Pages compatible)
   function parseRoute(hash) {
     const clean = (hash || "#/").replace(/^#/, "");
@@ -3866,6 +4072,7 @@ input[type="range"] {
     const parts = clean.split("/").filter(Boolean);
     if (parts[0] === "projects" && parts.length === 1) return { view: "projects", nav: "projects" };
     if (parts[0] === "projects" && parts.length === 2) return { view: "project", slug: parts[1], nav: "projects" };
+    if (parts[0] === "downloads") return { view: "downloads", nav: "downloads" };
     if (parts[0] === "stack") return { view: "stack", nav: "stack" };
     if (parts[0] === "activity") return { view: "activity", nav: "activity" };
     if (parts[0] === "badge") return { view: "badge", nav: "badge" };
@@ -3895,6 +4102,7 @@ input[type="range"] {
     if (r.view === "home") renderHome(main);
     else if (r.view === "projects") renderProjects(main);
     else if (r.view === "project") renderProjectDetail(main, r.slug);
+    else if (r.view === "downloads") renderDownloads(main);
     else if (r.view === "stack") renderStack(main);
     else if (r.view === "activity") renderActivity(main);
     else if (r.view === "badge") renderBadge(main);
