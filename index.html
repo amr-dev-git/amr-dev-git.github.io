@@ -1,0 +1,3924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amir Hossain — amr-dev-git · Developer Codec</title>
+<meta name="description" content="Building practical AI tools, desktop automation, WebRTC systems, and open-source software. Portfolio and GitHub index of Amir Hossain (amr-dev-git).">
+<meta property="og:title" content="Amir Hossain — amr-dev-git · Developer Codec">
+<meta property="og:description" content="Open-source web tools, AI co-pilots, WebRTC remote desktop, Chrome extensions, and developer utilities by Amir Hossain.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080B10">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080B10'/%3E%3Cpath d='M6 24V10h4v4h4v-4h4v14h-4v-6h-4v6H6zm16-14h4v10h-4V10zm0 12h4v2h-4v-2z' fill='%2300D1E8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --obsidian: #080B10;
+  --slate: #0E141C;
+  --slate-elev: #131B26;
+  --paper: #F4F6F9;
+  --paper-alt: #EAEFF5;
+  --signal: #00D1E8;
+  --signal-dim: #009FB2;
+  --ink: #090C11;
+  --mist: #98A6B8;
+  --steel: #465466;
+  --line-dark: #1E2836;
+  --line-light: #CBD4E0;
+  --line-signal: #090C11;
+
+  --lang-ts: #3178C6;
+  --lang-py: #2BA676;
+  --lang-kt: #9D7BFF;
+  --lang-js: #E6AD2A;
+  --lang-html: #E0664D;
+  --lang-other: #6B7B8E;
+
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --s6: 48px;
+  --s7: 64px;
+  --s8: 96px;
+  --s9: 128px;
+
+  --cols: 4;
+  --gutter: 12px;
+  --margin: 16px;
+  --sec-pad: 64px;
+  --header-h: 56px;
+
+  --bg: var(--obsidian);
+  --fg: var(--paper);
+  --muted: var(--mist);
+  --rule-color: var(--line-dark);
+  --rule: 1px solid var(--rule-color);
+  --rule-strong: 2px solid var(--rule-color);
+  --focus: var(--signal);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cols: 8;
+    --gutter: 16px;
+    --margin: 24px;
+    --sec-pad: 80px;
+    --header-h: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --cols: 12;
+    --gutter: 20px;
+    --margin: 32px;
+    --sec-pad: 96px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --margin: 40px;
+    --sec-pad: 112px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  background-color: var(--obsidian);
+  color: var(--paper);
+  scroll-padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-on {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: var(--header-h);
+  background-color: var(--obsidian);
+  color: var(--paper);
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, figcaption, blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Surfaces */
+[data-surface="obsidian"] {
+  --bg: var(--obsidian);
+  --fg: var(--paper);
+  --muted: var(--mist);
+  --card-bg: var(--slate);
+  --rule-color: var(--line-dark);
+  --rule: 1px solid var(--line-dark);
+  --rule-strong: 2px solid var(--signal);
+  --focus: var(--signal);
+  background-color: var(--obsidian);
+  color: var(--paper);
+}
+
+[data-surface="signal"] {
+  --bg: var(--signal);
+  --fg: var(--ink);
+  --muted: #0C323B;
+  --card-bg: rgba(9, 12, 17, 0.06);
+  --rule-color: var(--ink);
+  --rule: 1px solid var(--ink);
+  --rule-strong: 2px solid var(--ink);
+  --focus: var(--ink);
+  background-color: var(--signal);
+  color: var(--ink);
+}
+
+[data-surface="paper"] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--steel);
+  --card-bg: #FFFFFF;
+  --rule-color: var(--line-light);
+  --rule: 1px solid var(--line-light);
+  --rule-strong: 2px solid var(--ink);
+  --focus: var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* Accessibility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--margin);
+  z-index: 999;
+  padding: 10px 18px;
+  background-color: var(--signal);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Grid System */
+.container {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.col-full { grid-column: 1 / -1; }
+.col-kicker { grid-column: 1 / -1; }
+.col-content { grid-column: 1 / -1; }
+
+@media (min-width: 1024px) {
+  .col-kicker { grid-column: 1 / 4; }
+  .col-content { grid-column: 4 / -1; }
+  .col-span-6 { grid-column: span 6; }
+  .col-span-4 { grid-column: span 4; }
+  .col-span-8 { grid-column: span 8; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .col-md-4 { grid-column: span 4; }
+}
+
+/* Typography Scale */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.t-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.t-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.8vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.t-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.4vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.t-lead {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.t-body {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.t-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-surface="obsidian"] .t-body,
+[data-surface="obsidian"] .t-lead {
+  letter-spacing: 0.008em;
+}
+
+/* Buttons & Links */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  background-color: var(--signal);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid var(--signal);
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.btn-primary:hover {
+  background-color: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+[data-surface="paper"] .btn-primary {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+[data-surface="paper"] .btn-primary:hover {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+[data-surface="signal"] .btn-primary {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--signal);
+}
+
+[data-surface="signal"] .btn-primary:hover {
+  background-color: #161E29;
+  border-color: #161E29;
+  color: var(--paper);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--rule-color);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.btn-secondary:hover {
+  border-color: var(--fg);
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fg);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  white-space: nowrap;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+[data-surface="obsidian"] .text-link:hover {
+  color: var(--signal);
+}
+
+[data-surface="paper"] .text-link:hover {
+  color: var(--lang-ts);
+}
+
+.u-anim {
+  position: relative;
+}
+
+.u-anim::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease);
+}
+
+.u-anim:hover::after,
+.u-anim[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Header — Strict 3-Zone Top Bar Contract */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 100;
+  background-color: rgba(8, 11, 16, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--paper);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 40px;
+}
+
+.brand-link svg {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-desktop a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--mist);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  transition: color 160ms var(--ease);
+}
+
+.nav-desktop a:hover,
+.nav-desktop a[aria-current="page"] {
+  color: var(--paper);
+}
+
+.header-action {
+  display: none;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 16px;
+  background-color: var(--signal);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease);
+}
+
+.header-cta:hover {
+  background-color: var(--paper);
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid var(--line-dark);
+  padding: 0 12px;
+}
+
+@media (min-width: 860px) {
+  .nav-desktop {
+    display: flex;
+  }
+  .header-action {
+    display: flex;
+  }
+  .menu-btn {
+    display: none;
+  }
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  z-index: 95;
+  background-color: var(--obsidian);
+  border-top: 1px solid var(--line-dark);
+  padding: var(--s5) var(--margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s5);
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.mobile-nav-list a[aria-current="page"] {
+  color: var(--signal);
+}
+
+/* Sections */
+.band {
+  padding-top: var(--sec-pad);
+  padding-bottom: var(--sec-pad);
+  border-bottom: var(--rule);
+}
+
+.band-tight {
+  padding-top: var(--s6);
+  padding-bottom: var(--s6);
+  border-bottom: var(--rule);
+}
+
+.section-head {
+  margin-bottom: var(--s6);
+}
+
+.section-head-split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-bottom: var(--s6);
+}
+
+@media (min-width: 768px) {
+  .section-head-split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* Hero Section */
+.hero-band {
+  padding-top: var(--s5);
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s5);
+  align-items: stretch;
+  padding-bottom: var(--s6);
+}
+
+@media (min-width: 1024px) {
+  .hero-top-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+    gap: var(--s6);
+  }
+}
+
+.hero-main-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.hero-canvas-frame {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--line-dark);
+  background-color: var(--slate);
+  overflow: hidden;
+}
+
+.hero-canvas {
+  display: block;
+  width: 100%;
+  height: 150px;
+  cursor: crosshair;
+}
+
+@media (min-width: 768px) {
+  .hero-canvas {
+    height: 196px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-canvas {
+    height: 220px;
+  }
+}
+
+.hero-canvas-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-dark);
+  background-color: var(--obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--mist);
+}
+
+.hero-canvas-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inline-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--paper);
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 1px;
+  white-space: nowrap;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.inline-toggle:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+.hero-copy-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.hero-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--mist);
+}
+
+@media (max-width: 480px) {
+  .hero-meta-line .meta-sep-loc { display: none; }
+  .hero-meta-line .meta-loc { flex-basis: 100%; }
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s2);
+}
+
+/* Portrait Column */
+.hero-portrait-col {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-dark);
+  background-color: var(--slate);
+}
+
+.portrait-stage {
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+  background-color: #0C1118;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-stage img,
+.portrait-stage canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-stage canvas {
+  image-rendering: pixelated;
+}
+
+.portrait-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0D1824 0%, #091018 100%);
+  color: var(--signal);
+}
+
+.portrait-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line-dark);
+  background-color: var(--obsidian);
+}
+
+.portrait-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portrait-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.portrait-handle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--mist);
+}
+
+/* Full-width KPI Strip below Hero Split */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-dark);
+}
+
+@media (min-width: 768px) {
+  .kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpi-cell {
+  padding: var(--s4) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+@media (min-width: 768px) {
+  .kpi-cell {
+    padding: var(--s5) var(--s4);
+    border-bottom: 0;
+  }
+  .kpi-cell:first-child {
+    padding-left: 0;
+  }
+  .kpi-cell:last-child {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .kpi-cell:nth-child(2n) {
+    border-right: 0;
+    padding-left: var(--s3);
+  }
+  .kpi-cell:nth-child(2n+1) {
+    padding-right: var(--s3);
+  }
+  .kpi-cell:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+}
+
+.kpi-num svg {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  .kpi-num svg {
+    height: 44px;
+  }
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--mist);
+}
+
+/* Signal About Band */
+.about-grid-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+
+@media (min-width: 768px) {
+  .about-grid-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s6);
+  }
+}
+
+.about-quote {
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* 4 Codec Focus Panels */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line-dark);
+  border-left: 1px solid var(--line-dark);
+}
+
+@media (min-width: 640px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: var(--s4);
+  border-right: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  background-color: var(--obsidian);
+  transition: background-color 180ms var(--ease);
+}
+
+.pillar-card:hover {
+  background-color: var(--slate);
+}
+
+.pillar-art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--s4);
+  border: 1px solid var(--line-dark);
+  background-color: var(--slate);
+  overflow: hidden;
+}
+
+.pillar-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+
+.pillar-desc {
+  font-size: 0.9rem;
+  color: var(--mist);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.pillar-foot {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--signal);
+}
+
+/* Featured Projects Grid (Paper surface) */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s4);
+}
+
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s4);
+  background-color: var(--card-bg);
+  border: 1px solid var(--line-light);
+  transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+  min-height: 220px;
+}
+
+.project-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--steel);
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.project-desc {
+  font-size: 0.92rem;
+  color: #2B3646;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.project-foot {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.project-foot a {
+  border-bottom: 1px solid transparent;
+}
+
+.project-foot a:hover {
+  border-color: var(--ink);
+}
+
+/* Interactive Codec Pattern Matrix */
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+@media (min-width: 1024px) {
+  .matrix-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.matrix-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-dark);
+  background-color: var(--slate);
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 180ms var(--ease);
+}
+
+.matrix-tile:hover {
+  border-color: var(--signal);
+}
+
+.matrix-svg-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  background-color: var(--obsidian);
+}
+
+.matrix-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.matrix-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.matrix-caption strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.matrix-caption span {
+  color: var(--mist);
+}
+
+/* Language / Capacity Grid (Paper band) */
+.alloc-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.alloc-grid-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line-light);
+  background-color: #FFFFFF;
+}
+
+.alloc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.alloc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alloc-swatch {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border: 1px solid rgba(9, 12, 17, 0.25);
+}
+
+.alloc-readout {
+  min-height: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--steel);
+}
+
+/* Filter Toolbar & Tables (Projects / Activity / Stack) */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+  padding-bottom: var(--s4);
+  border-bottom: var(--rule);
+}
+
+@media (min-width: 768px) {
+  .filter-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  border: 1px solid var(--rule-color);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.filter-btn:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+[data-surface="paper"] .filter-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.search-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule-color);
+  background-color: var(--card-bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 768px) {
+  .search-input {
+    width: 280px;
+  }
+}
+
+.repo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.repo-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: var(--rule);
+  align-items: baseline;
+}
+
+@media (min-width: 860px) {
+  .repo-row {
+    grid-template-columns: minmax(220px, 1.4fr) minmax(240px, 2.2fr) 120px 110px 100px;
+    gap: 20px;
+  }
+}
+
+.repo-row:hover {
+  background-color: rgba(0, 209, 232, 0.04);
+}
+
+.repo-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.repo-name a:hover {
+  color: var(--signal);
+}
+
+[data-surface="paper"] .repo-name a:hover {
+  color: var(--lang-ts);
+}
+
+/* Detail View */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s6);
+}
+
+@media (min-width: 1024px) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+    gap: var(--s7);
+  }
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule);
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: var(--rule);
+  font-size: 0.9rem;
+}
+
+.spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.spec-item dd {
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stack Matrix & Sandbox */
+.stack-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s5);
+}
+
+@media (min-width: 768px) {
+  .stack-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stack-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: var(--rule-strong);
+}
+
+.stack-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: var(--rule);
+  font-size: 0.92rem;
+}
+
+.stack-list li span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.codec-sandbox {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s5);
+  align-items: center;
+  padding: var(--s5);
+  border: var(--rule);
+  background-color: var(--card-bg);
+}
+
+@media (min-width: 768px) {
+  .codec-sandbox {
+    grid-template-columns: minmax(260px, 1fr) minmax(240px, 1.2fr);
+  }
+}
+
+.sandbox-canvas {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  display: block;
+  border: 1px solid var(--line-light);
+  image-rendering: pixelated;
+  background-color: var(--obsidian);
+}
+
+.sandbox-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.range-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+/* Activity Heatmap */
+.heatmap-wrap {
+  overflow-x: auto;
+  padding: var(--s4);
+  border: var(--rule);
+  background-color: var(--slate);
+}
+
+.heatmap-svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+
+/* Badge Maker */
+.badge-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .badge-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  }
+}
+
+.badge-canvas {
+  width: 100%;
+  max-width: 512px;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line-dark);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.badge-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.palette-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--s3);
+}
+
+.pal-swatch {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--line-dark);
+  position: relative;
+}
+
+.pal-swatch[aria-checked="true"] {
+  border-color: var(--paper);
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+}
+
+.badge-preview-box {
+  border: 1px solid var(--line-dark);
+  background-color: var(--slate);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.badge-preview-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line-dark);
+}
+
+/* Footer */
+.site-footer {
+  padding-top: var(--s7);
+  padding-bottom: var(--s5);
+  border-top: 1px solid var(--line-dark);
+}
+
+.footer-logo-wrap {
+  margin-bottom: var(--s6);
+}
+
+.footer-logo-svg {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  display: block;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+  padding-bottom: var(--s6);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+@media (min-width: 960px) {
+  .footer-cols {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--mist);
+  margin-bottom: 12px;
+}
+
+.footer-col-body {
+  font-size: 0.9rem;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col-body a:hover {
+  color: var(--signal);
+}
+
+.footer-base {
+  padding-top: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--mist);
+}
+
+@media (min-width: 768px) {
+  .footer-base {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Connect Card */
+.connect-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s5);
+}
+
+@media (min-width: 768px) {
+  .connect-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.connect-row {
+  padding: var(--s4) 0;
+  border-bottom: var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.connect-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.connect-row-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* Subtle section entrance */
+.fade-in {
+  animation: fadeSlide 260ms var(--ease);
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.status-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.empty-state {
+  padding: var(--s6) var(--s4);
+  border: var(--rule);
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.marquee-strip {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-dark);
+  background-color: var(--slate);
+  padding: 12px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--mist);
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.prev-next-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: var(--rule);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-dark);
+  background-color: var(--obsidian);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a href="#/" class="brand-link" aria-label="AMR/DEV, home" id="brand-logo"></a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <a href="#/projects" class="u-anim" data-nav="projects">Projects</a>
+      <a href="#/stack" class="u-anim" data-nav="stack">Stack</a>
+      <a href="#/activity" class="u-anim" data-nav="activity">Activity</a>
+      <a href="#/badge" class="u-anim" data-nav="badge">Badge</a>
+      <a href="#/connect" class="u-anim" data-nav="connect">Connect</a>
+    </nav>
+
+    <div class="header-action">
+      <a href="https://github.com/amr-dev-git" target="_blank" rel="noopener noreferrer" class="header-cta">View GitHub</a>
+    </div>
+
+    <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" hidden>
+  <nav aria-label="Mobile">
+    <ul class="mobile-nav-list">
+      <li><a href="#/" data-mnav="home">Overview</a></li>
+      <li><a href="#/projects" data-mnav="projects">Projects</a></li>
+      <li><a href="#/stack" data-mnav="stack">Stack</a></li>
+      <li><a href="#/activity" data-mnav="activity">Activity</a></li>
+      <li><a href="#/badge" data-mnav="badge">Badge Maker</a></li>
+      <li><a href="#/connect" data-mnav="connect">Connect</a></li>
+    </ul>
+  </nav>
+  <a href="https://github.com/amr-dev-git" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">Open GitHub profile</a>
+</div>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer" data-surface="obsidian" id="site-footer"></footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const PROFILE = {
+    brand: "AMR/DEV",
+    name: "Amir Hossain",
+    username: "amr-dev-git",
+    pronouns: "he/him",
+    location: "West Bengal, India",
+    timezone: "Asia/Kolkata",
+    email: "hassan.amir5488@gmail.com",
+    website: "https://amr-dev-website.vercel.app",
+    github: "https://github.com/amr-dev-git",
+    avatar: "https://avatars.githubusercontent.com/u/365947761?v=4",
+    joined: "Dec 7, 2026",
+    bio: "Building open-source web tools, Chrome extensions, and automation scripts. Focused on public APIs & developer utilities.",
+    tagline: "Building practical AI tools, desktop automation, and open-source software.",
+    quote: "Build useful things. Share what you learn. Keep improving.",
+    stats: {
+      publicRepos: 18,
+      starredCount: 6,
+      followers: 2,
+      following: 9
+    },
+    highlights: [
+      "GitHub Developer Program Member",
+      "Quickdraw Achievement",
+      "Working from home"
+    ]
+  };
+
+  // Curated pinned & featured repositories from amr-dev-git's profile
+  const FEATURED_REPOS = [
+    {
+      slug: "deskpilot",
+      name: "DeskPilot",
+      repo: "deskpilot",
+      url: "https://github.com/amr-dev-git/deskpilot",
+      homepage: "https://amr-dev-git.github.io/deskpilot-landing/",
+      language: "TypeScript",
+      kind: "Original",
+      stars: 1,
+      forks: 0,
+      pillar: "desktop",
+      updatedAt: "2026-12-18",
+      summary: "Open-source voice and vision AI co-pilot for Windows desktop control, with safety checks, encrypted local storage, macros, and an optional MCP server.",
+      architecture: "Built around a local-first orchestration loop that pairs screen-vision grounding with explicit safety guardrails before dispatching keyboard or pointer actions.",
+      capabilities: [
+        "Voice and vision command pipeline for Windows desktop workflows",
+        "Encrypted local credential and macro storage",
+        "Pre-execution safety confirmation checks for sensitive actions",
+        "Optional Model Context Protocol (MCP) server for agent tooling"
+      ],
+      stack: ["TypeScript", "Electron", "Node.js", "MCP", "LLM APIs"]
+    },
+    {
+      slug: "aerodesk-pro",
+      name: "AeroDesk Pro",
+      repo: "AeroDesk-Pro",
+      url: "https://github.com/amr-dev-git/AeroDesk-Pro",
+      homepage: "",
+      language: "TypeScript",
+      kind: "Original",
+      stars: 0,
+      forks: 0,
+      pillar: "webrtc",
+      updatedAt: "2026-12-16",
+      summary: "High-performance, open-source PC-to-PC remote desktop, window streaming, remote control, clipboard sync, and encrypted peer-to-peer file transfer built with WebRTC.",
+      architecture: "Uses peer-to-peer WebRTC media and data channels so video frames, input events, clipboard sync, and chunked files move directly between hosts without relay bloat.",
+      capabilities: [
+        "Real-time screen and individual window streaming via WebRTC",
+        "Bidirectional remote mouse and keyboard input forwarding",
+        "Clipboard sync across connected desktop sessions",
+        "Encrypted peer-to-peer file transfer over data channels"
+      ],
+      stack: ["TypeScript", "React", "WebRTC", "Node.js"]
+    },
+    {
+      slug: "open-ultron",
+      name: "Open Ultron",
+      repo: "OpenUltron",
+      url: "https://github.com/amr-dev-git/OpenUltron",
+      homepage: "",
+      language: "Python",
+      kind: "Fork",
+      forkedFrom: "codeWithNitish01/OpenUltron",
+      stars: 0,
+      forks: 0,
+      pillar: "ai",
+      updatedAt: "2026-12-14",
+      summary: "Local-first PC voice AI assistant with wake-word activation, live neural-orb HUD, free cloud model fallback (NVIDIA Nemotron/OpenRouter), and local Ollama support.",
+      architecture: "Forked and explored on top of Stanford's OpenJarvis foundation, balancing offline wake-word listening with zero-cost cloud fallback and local model execution.",
+      capabilities: [
+        "Offline wake-word detection for hands-free activation",
+        "Live visual neural-orb HUD overlay",
+        "Hybrid inference via NVIDIA Nemotron, OpenRouter, and local Ollama",
+        "Zero-subscription personal PC voice assistant workflow"
+      ],
+      stack: ["Python", "Ollama", "OpenRouter", "Voice UI"]
+    },
+    {
+      slug: "ultron-android",
+      name: "Ultron Android Assistant",
+      repo: "Ultron-voice-AI-assistant",
+      url: "https://github.com/amr-dev-git/Ultron-voice-AI-assistant",
+      homepage: "",
+      language: "Kotlin",
+      kind: "Original",
+      stars: 0,
+      forks: 0,
+      pillar: "web",
+      updatedAt: "2026-12-15",
+      summary: "Android personal AI assistant app built with a local-first architecture for responsive on-device workflows.",
+      architecture: "Designed for native Android reliability with clean Kotlin service boundaries and local-first assistant state.",
+      capabilities: [
+        "Native Android personal AI assistant experience",
+        "Local-first architecture designed for fast response",
+        "Voice-first interaction model adapted for mobile",
+        "Built and tested in Android Studio"
+      ],
+      stack: ["Kotlin", "Android Studio", "Voice AI"]
+    },
+    {
+      slug: "openmausbot",
+      name: "OpenMausBot",
+      repo: "OpenMausBot",
+      url: "https://github.com/amr-dev-git/OpenMausBot",
+      homepage: "",
+      language: "TypeScript",
+      kind: "Fork",
+      forkedFrom: "milind-soni/OpenMausBot",
+      stars: 0,
+      forks: 0,
+      pillar: "ai",
+      updatedAt: "2026-12-12",
+      summary: "Open-source multi-agent desktop chat experience paired with a virtual machine environment that bots can operate.",
+      architecture: "Maintained fork exploring sandboxed VM execution and multi-agent chat coordination. See the upstream project for original ownership and releases.",
+      capabilities: [
+        "Multi-agent desktop chat workflow",
+        "Sandboxed virtual machine workspace for bot actions",
+        "Open-source fork tracked alongside upstream releases"
+      ],
+      stack: ["TypeScript", "AI Agents", "Desktop VM"]
+    },
+    {
+      slug: "pwa-builder",
+      name: "PWA Builder",
+      repo: "pwa-builder",
+      url: "https://github.com/amr-dev-git/pwa-builder",
+      homepage: "",
+      language: "JavaScript",
+      kind: "Original",
+      stars: 0,
+      forks: 0,
+      pillar: "web",
+      updatedAt: "2026-12-10",
+      summary: "Progressive Web App tooling, manifests, service worker experiments, and installable web utilities.",
+      architecture: "Lightweight web tooling focused on turning fast browser utilities into reliable, offline-capable installable apps.",
+      capabilities: [
+        "Web App Manifest and installability experiments",
+        "Offline caching patterns with service workers",
+        "Lightweight zero-bloat frontend architecture"
+      ],
+      stack: ["JavaScript", "HTML", "CSS", "PWA"]
+    }
+  ];
+
+  // Fallback language breakdown for 18 total repos (overridden cleanly once live GitHub API succeeds)
+  const SEED_ALLOC = [
+    { label: "TypeScript", count: 7, color: "#3178C6" },
+    { label: "JavaScript", count: 4, color: "#E6AD2A" },
+    { label: "Python", count: 3, color: "#2BA676" },
+    { label: "Kotlin", count: 2, color: "#9D7BFF" },
+    { label: "HTML / CSS", count: 2, color: "#E0664D" }
+  ];
+
+  const PILLARS = [
+    {
+      id: "ai",
+      label: "AI Agents",
+      filter: "ai",
+      desc: "Voice interfaces, wake-word assistants, MCP servers, and local-first Ollama pipelines.",
+      meta: "Open Ultron · DeskPilot",
+      color: "#00D1E8",
+      pattern: [
+        "00111100",
+        "01100110",
+        "11011011",
+        "10100101",
+        "10100101",
+        "11011011",
+        "01100110",
+        "00111100"
+      ]
+    },
+    {
+      id: "desktop",
+      label: "Desktop Systems",
+      filter: "desktop",
+      desc: "Windows automation, safety checks, encrypted local storage, macros, and Electron tooling.",
+      meta: "DeskPilot · Macros",
+      color: "#3178C6",
+      pattern: [
+        "11111111",
+        "10000001",
+        "10111101",
+        "10100101",
+        "10100101",
+        "10111101",
+        "10000001",
+        "11111111"
+      ]
+    },
+    {
+      id: "webrtc",
+      label: "WebRTC & P2P",
+      filter: "webrtc",
+      desc: "Low-latency screen and window streaming, remote input forwarding, and encrypted file transfer.",
+      meta: "AeroDesk Pro · P2P",
+      color: "#2BA676",
+      pattern: [
+        "11000011",
+        "11100111",
+        "01111110",
+        "00111100",
+        "00111100",
+        "01111110",
+        "11100111",
+        "11000011"
+      ]
+    },
+    {
+      id: "web",
+      label: "Web & Mobile",
+      filter: "web",
+      desc: "Chrome extensions, Progressive Web Apps, Android Kotlin apps, and public API utilities.",
+      meta: "Ultron Android · PWA",
+      color: "#9D7BFF",
+      pattern: [
+        "11101110",
+        "10001000",
+        "11101110",
+        "00100010",
+        "11101110",
+        "10001000",
+        "11101110",
+        "00000000"
+      ]
+    }
+  ];
+
+  // Expanded 7x9 crisp bitmap display font
+  const GLYPHS = {
+    "0": [".#####.","#.....#","#....##","#...#.#","#..#..#","#.#...#","##....#","#.....#",".#####."],
+    "1": ["...#...","..##...",".#.#...","...#...","...#...","...#...","...#...","...#...",".#####."],
+    "2": [".#####.","#.....#","......#",".....#.","...##..","..#....",".#.....","#......","#######"],
+    "3": [".#####.","#.....#","......#","......#","..####.","......#","......#","#.....#",".#####."],
+    "4": ["....##.","...#.#.","..#..#.",".#...#.","#....#.","#######",".....#.",".....#.",".....#."],
+    "5": ["#######","#......","#......","######.","......#","......#","......#","#.....#",".#####."],
+    "6": ["..####.",".#.....","#......","#......","######.","#.....#","#.....#","#.....#",".#####."],
+    "7": ["#######","......#",".....#.","....#..","...#...","...#...","..#....","..#....","..#...."],
+    "8": [".#####.","#.....#","#.....#","#.....#",".#####.","#.....#","#.....#","#.....#",".#####."],
+    "9": [".#####.","#.....#","#.....#","#.....#",".######","......#","......#",".....#.",".####.."],
+    "/": ["....##","....#.","....#.","...#..","...#..","..#...","..#...",".#....","##...."],
+    "-": [".....",".....",".....",".....","#####",".....",".....",".....","....."],
+    "+": [".....",".....","..#..","..#..","#####","..#..","..#..",".....","....."],
+    ":": [".",".","#",".",".",".","#",".","."],
+    ".": [".",".",".",".",".",".",".",".","#"],
+    " ": ["...","...","...","...","...","...","...","...","..."],
+    "A": ["..###..",".#...#.","#.....#","#.....#","#.....#","#######","#.....#","#.....#","#.....#"],
+    "B": ["######.","#.....#","#.....#","#.....#","######.","#.....#","#.....#","#.....#","######."],
+    "C": [".#####.","#.....#","#......","#......","#......","#......","#......","#.....#",".#####."],
+    "D": ["#####..","#....#.","#.....#","#.....#","#.....#","#.....#","#.....#","#....#.","#####.."],
+    "E": ["#######","#......","#......","#......","######.","#......","#......","#......","#######"],
+    "F": ["#######","#......","#......","#......","######.","#......","#......","#......","#......"],
+    "G": [".#####.","#.....#","#......","#......","#..####","#.....#","#.....#","#.....#",".#####."],
+    "H": ["#.....#","#.....#","#.....#","#.....#","#######","#.....#","#.....#","#.....#","#.....#"],
+    "I": ["#####","..#..","..#..","..#..","..#..","..#..","..#..","..#..","#####"],
+    "J": ["..#####",".....#.",".....#.",".....#.",".....#.",".....#.","#....#.","#....#.",".####.."],
+    "K": ["#.....#","#....#.","#...#..","#..#...","###....","#..#...","#...#..","#....#.","#.....#"],
+    "L": ["#......","#......","#......","#......","#......","#......","#......","#......","#######"],
+    "M": ["#.....#","##...##","#.#.#.#","#..#..#","#.....#","#.....#","#.....#","#.....#","#.....#"],
+    "N": ["#.....#","##....#","#.#...#","#..#..#","#...#.#","#....##","#.....#","#.....#","#.....#"],
+    "O": [".#####.","#.....#","#.....#","#.....#","#.....#","#.....#","#.....#","#.....#",".#####."],
+    "P": ["######.","#.....#","#.....#","#.....#","######.","#......","#......","#......","#......"],
+    "Q": [".#####.","#.....#","#.....#","#.....#","#.....#","#..#..#","#...#.#","#....#.",".###..#"],
+    "R": ["######.","#.....#","#.....#","#.....#","######.","#...#..","#....#.","#.....#","#.....#"],
+    "S": [".#####.","#.....#","#......","#......",".#####.","......#","......#","#.....#",".#####."],
+    "T": ["#######","...#...","...#...","...#...","...#...","...#...","...#...","...#...","...#..."],
+    "U": ["#.....#","#.....#","#.....#","#.....#","#.....#","#.....#","#.....#","#.....#",".#####."],
+    "V": ["#.....#","#.....#","#.....#","#.....#","#.....#",".#...#.",".#...#.","..#.#..","...#..."],
+    "W": ["#.....#","#.....#","#.....#","#.....#","#..#..#","#..#..#","#.#.#.#","##...##","#.....#"],
+    "X": ["#.....#","#.....#",".#...#.","..#.#..","...#...","..#.#..",".#...#.","#.....#","#.....#"],
+    "Y": ["#.....#","#.....#",".#...#.","..#.#..","...#...","...#...","...#...","...#...","...#..."],
+    "Z": ["#######","......#",".....#.","....#..","...#...","..#....",".#.....","#......","#######"]
+  };
+
+  const HERO_WORDS = [
+    { label: "AMR/DEV", desktop: "AMR/DEV", mobile: ["AMR", "DEV"], note: "Developer codec & open-source index" },
+    { label: "CODEC", desktop: "CODEC", mobile: ["CODEC"], note: "Low-latency WebRTC, tools & precision UI" },
+    { label: "AI+OS", desktop: "AI+OS", mobile: ["AI+OS"], note: "Voice, vision & Windows automation" },
+    { label: "BUILD", desktop: "BUILD", mobile: ["BUILD"], note: "Ship useful things, share what you learn" }
+  ];
+
+  const BADGE_PALETTE = [
+    { id: "0", name: "Obsidian", hex: "#080B10" },
+    { id: "1", name: "Slate", hex: "#131B26" },
+    { id: "2", name: "Paper", hex: "#F4F6F9" },
+    { id: "3", name: "Cyan", hex: "#00D1E8" },
+    { id: "4", name: "Blue", hex: "#3178C6" },
+    { id: "5", name: "Emerald", hex: "#2BA676" },
+    { id: "6", name: "Violet", hex: "#9D7BFF" },
+    { id: "7", name: "Amber", hex: "#F5B73B" }
+  ];
+
+  const DEFAULT_BADGE_GRID =
+    "0000000000000000" +
+    "0003333333333000" +
+    "0030000000000300" +
+    "0300222222220030" +
+    "0302000000002030" +
+    "0302033003302030" +
+    "0302033003302030" +
+    "0302000000002030" +
+    "0302050000502030" +
+    "0302005555002030" +
+    "0302000000002030" +
+    "0300222222220030" +
+    "0030000000000300" +
+    "0003333333333000" +
+    "0000004444000000" +
+    "0000000000000000";
+
+  const state = {
+    motionOn: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches),
+    portraitPixelated: true,
+    routeCleanup: [],
+    projectFilter: "all",
+    projectQuery: "",
+    liveProfile: null,
+    liveRepos: null,
+    syncStatus: "idle", // idle | loading | live | fallback
+    syncError: "",
+    badge: loadJSON("amrdev.badge", {
+      name: "AMIR HOSSAIN",
+      role: "AI · WEBRTC · OSS",
+      grid: DEFAULT_BADGE_GRID
+    })
+  };
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? { ...fallback, ...parsed } : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function layoutGlyphLines(lines, gapRows) {
+    const cells = [];
+    let maxCols = 0;
+    const rowsPerGlyph = 9;
+    lines.forEach((line, li) => {
+      const upper = String(line).toUpperCase();
+      let cx = 0;
+      for (let i = 0; i < upper.length; i++) {
+        const ch = upper[i];
+        const mat = GLYPHS[ch] || GLYPHS[" "];
+        const w = mat[0].length;
+        for (let r = 0; r < mat.length; r++) {
+          for (let c = 0; c < w; c++) {
+            if (mat[r][c] === "#") {
+              cells.push({ x: cx + c, y: li * (rowsPerGlyph + gapRows) + r });
+            }
+          }
+        }
+        cx += w + 1;
+      }
+      if (cx - 1 > maxCols) maxCols = Math.max(0, cx - 1);
+    });
+    const totalRows = lines.length * rowsPerGlyph + Math.max(0, lines.length - 1) * gapRows;
+    return { cells, cols: Math.max(1, maxCols), rows: Math.max(1, totalRows) };
+  }
+
+  function svgBitmapText(str, cellH, fill, opts) {
+    const o = opts || {};
+    const layout = layoutGlyphLines(Array.isArray(str) ? str : [str], 2);
+    const cellW = o.square ? cellH : cellH * 1.15;
+    const w = layout.cols * cellW;
+    const h = layout.rows * cellH;
+    let rects = "";
+    for (let i = 0; i < layout.cells.length; i++) {
+      const pt = layout.cells[i];
+      rects += `<rect x="${(pt.x * cellW).toFixed(2)}" y="${(pt.y * cellH).toFixed(2)}" width="${(cellW + 0.04).toFixed(2)}" height="${(cellH + 0.04).toFixed(2)}" fill="${fill}"/>`;
+    }
+    const cls = o.className ? ` class="${esc(o.className)}"` : "";
+    const ah = o.ariaHidden ? ' aria-hidden="true"' : "";
+    if (o.fluid) {
+      return `<svg${cls}${ah} viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}" preserveAspectRatio="xMinYMid meet" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+    return `<svg${cls}${ah} width="${Math.round(w)}" height="${Math.round(h)}" viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+  }
+
+  function langColor(lang) {
+    if (!lang) return "#6B7B8E";
+    const key = String(lang).toLowerCase();
+    if (key.includes("typescript")) return "#3178C6";
+    if (key.includes("javascript")) return "#E6AD2A";
+    if (key.includes("python")) return "#2BA676";
+    if (key.includes("kotlin")) return "#9D7BFF";
+    if (key.includes("html") || key.includes("css")) return "#E0664D";
+    return "#6B7B8E";
+  }
+
+  function getStats() {
+    if (state.liveProfile) {
+      return {
+        publicRepos: state.liveProfile.public_repos ?? PROFILE.stats.publicRepos,
+        starredCount: PROFILE.stats.starredCount,
+        followers: state.liveProfile.followers ?? PROFILE.stats.followers,
+        following: state.liveProfile.following ?? PROFILE.stats.following
+      };
+    }
+    return PROFILE.stats;
+  }
+
+  function getCombinedRepos() {
+    const featuredByName = new Map();
+    FEATURED_REPOS.forEach(r => featuredByName.set(r.repo.toLowerCase(), r));
+
+    if (!Array.isArray(state.liveRepos) || state.liveRepos.length === 0) {
+      return FEATURED_REPOS;
+    }
+
+    const merged = [];
+    const seen = new Set();
+
+    // Keep curated featured order first, enriching with live stats
+    FEATURED_REPOS.forEach(item => {
+      const live = state.liveRepos.find(lr => lr.name.toLowerCase() === item.repo.toLowerCase());
+      seen.add(item.repo.toLowerCase());
+      merged.push(live ? {
+        ...item,
+        stars: live.stargazers_count ?? item.stars,
+        forks: live.forks_count ?? item.forks,
+        language: live.language || item.language,
+        updatedAt: live.updated_at ? live.updated_at.slice(0, 10) : item.updatedAt,
+        summary: item.summary || live.description || "Open-source repository on GitHub.",
+        homepage: item.homepage || live.homepage || "",
+        url: live.html_url || item.url
+      } : item);
+    });
+
+    // Append remaining live repos sorted by updated_at
+    state.liveRepos.forEach(lr => {
+      const k = lr.name.toLowerCase();
+      if (seen.has(k)) return;
+      merged.push({
+        slug: lr.name.toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+        name: lr.name,
+        repo: lr.name,
+        url: lr.html_url,
+        homepage: lr.homepage || "",
+        language: lr.language || "Other",
+        kind: lr.fork ? "Fork" : "Original",
+        stars: lr.stargazers_count || 0,
+        forks: lr.forks_count || 0,
+        pillar: "web",
+        updatedAt: lr.updated_at ? lr.updated_at.slice(0, 10) : "—",
+        summary: lr.description || "Public repository by amr-dev-git.",
+        capabilities: [],
+        stack: lr.language ? [lr.language] : []
+      });
+    });
+
+    return merged;
+  }
+
+  function getLanguageAlloc() {
+    if (Array.isArray(state.liveRepos) && state.liveRepos.length > 0) {
+      const counts = {};
+      state.liveRepos.forEach(r => {
+        const l = r.language || "Other";
+        counts[l] = (counts[l] || 0) + 1;
+      });
+      return Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([label, count]) => ({ label, count, color: langColor(label) }));
+    }
+    return SEED_ALLOC;
+  }
+
+  async function fetchLiveGitHub(force) {
+    if (state.syncStatus === "loading") return;
+    if (!force && state.syncStatus === "live") return;
+    state.syncStatus = "loading";
+    state.syncError = "";
+    try {
+      const [uRes, rRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${PROFILE.username}`, { headers: { Accept: "application/vnd.github+json" } }),
+        fetch(`https://api.github.com/users/${PROFILE.username}/repos?per_page=100&sort=updated`, { headers: { Accept: "application/vnd.github+json" } })
+      ]);
+      if (!uRes.ok || !rRes.ok) {
+        throw new Error("GitHub API unavailable or rate-limited.");
+      }
+      const [uData, rData] = await Promise.all([uRes.json(), rRes.json()]);
+      if (uData && typeof uData === "object") state.liveProfile = uData;
+      if (Array.isArray(rData)) state.liveRepos = rData;
+      state.syncStatus = "live";
+    } catch (err) {
+      state.syncStatus = "fallback";
+      state.syncError = "Showing verified snapshot from profile export.";
+    }
+    window.dispatchEvent(new CustomEvent("amrdev:githubsync"));
+  }
+
+  // Build reusable header & footer
+  function initChrome() {
+    const logo = document.getElementById("brand-logo");
+    if (logo) {
+      logo.innerHTML = svgBitmapText(PROFILE.brand, 2, "currentColor", { ariaHidden: true });
+    }
+
+    const menuBtn = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("mobile-drawer");
+
+    const closeMenu = () => {
+      drawer.hidden = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "Menu";
+      document.documentElement.classList.remove("menu-open");
+    };
+
+    menuBtn.addEventListener("click", () => {
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.textContent = open ? "Close" : "Menu";
+      document.documentElement.classList.toggle("menu-open", open);
+    });
+
+    drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !drawer.hidden) closeMenu();
+    });
+
+    const footer = document.getElementById("site-footer");
+    footer.innerHTML = `
+      <div class="container">
+        <div class="footer-logo-wrap">
+          ${svgBitmapText(PROFILE.brand, 10, "#00D1E8", { fluid: true, className: "footer-logo-svg", ariaHidden: true })}
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-col-title">Location</p>
+            <div class="footer-col-body">
+              <span>${esc(PROFILE.location)}</span>
+              <span class="font-mono" style="font-size:0.82rem;color:var(--mist);" id="footer-ist-clock">IST --:--</span>
+              <span>Joined ${esc(PROFILE.joined)}</span>
+            </div>
+          </div>
+          <div>
+            <p class="footer-col-title">Navigate</p>
+            <div class="footer-col-body">
+              <a href="#/">Overview</a>
+              <a href="#/projects">Projects</a>
+              <a href="#/stack">Stack</a>
+              <a href="#/activity">Activity</a>
+              <a href="#/badge">Badge Maker</a>
+              <a href="#/connect">Connect</a>
+            </div>
+          </div>
+          <div>
+            <p class="footer-col-title">Direct</p>
+            <div class="footer-col-body">
+              <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener noreferrer">github.com/${esc(PROFILE.username)}</a>
+              <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer">amr-dev-website.vercel.app</a>
+              <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>
+            </div>
+          </div>
+          <div>
+            <p class="footer-col-title">Highlights</p>
+            <div class="footer-col-body">
+              <span>GitHub Developer Program Member</span>
+              <span>Quickdraw Achievement</span>
+              <span>Static single-file build for GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© 2026 ${esc(PROFILE.name)} (${esc(PROFILE.username)}). All open-source projects linked to GitHub.</span>
+          <span>${esc(PROFILE.quote)}</span>
+        </div>
+      </div>
+    `;
+
+    const tickClock = () => {
+      const el = document.getElementById("footer-ist-clock");
+      if (!el) return;
+      try {
+        const now = new Intl.DateTimeFormat("en-IN", {
+          timeZone: PROFILE.timezone,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(new Date());
+        el.textContent = `${now} IST`;
+      } catch {
+        el.textContent = "IST (UTC+5:30)";
+      }
+    };
+    tickClock();
+    window.setInterval(tickClock, 1000);
+  }
+
+  function updateMotionClass() {
+    document.documentElement.classList.toggle("motion-on", state.motionOn);
+    document.body.classList.toggle("marquee-paused", !state.motionOn);
+  }
+
+  // Deterministic Pixelated Avatar / Portrait renderer
+  function initPortrait(container, toggleBtn) {
+    if (!container) return;
+
+    const renderFallback = () => {
+      container.innerHTML = `<div class="portrait-fallback">${svgBitmapText("AH", 10, "#00D1E8", { ariaHidden: true })}</div>`;
+    };
+
+    const drawPixelated = img => {
+      const c = document.createElement("canvas");
+      const gridSize = 40;
+      c.width = gridSize;
+      c.height = gridSize;
+      const ctx = c.getContext("2d");
+      if (!ctx) return false;
+      try {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, 0, gridSize, gridSize);
+        const id = ctx.getImageData(0, 0, gridSize, gridSize);
+        const d = id.data;
+        // 4-tone Developer Codec ramp (obsidian -> deep slate -> teal -> signal cyan/paper)
+        const ramp = [
+          [8, 11, 16],
+          [18, 45, 68],
+          [0, 162, 184],
+          [220, 246, 250]
+        ];
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+          const idx = lum < 0.25 ? 0 : lum < 0.52 ? 1 : lum < 0.78 ? 2 : 3;
+          d[i] = ramp[idx][0];
+          d[i + 1] = ramp[idx][1];
+          d[i + 2] = ramp[idx][2];
+          d[i + 3] = 255;
+        }
+        ctx.putImageData(id, 0, 0);
+        container.innerHTML = "";
+        container.appendChild(c);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const showOriginal = () => {
+      container.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = PROFILE.avatar;
+      img.alt = "GitHub avatar of Amir Hossain (amr-dev-git)";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", renderFallback);
+      container.appendChild(img);
+    };
+
+    const loadMode = () => {
+      if (toggleBtn) {
+        toggleBtn.textContent = state.portraitPixelated ? "Codec 4-bit" : "Original";
+        toggleBtn.setAttribute("aria-pressed", state.portraitPixelated ? "true" : "false");
+      }
+      if (!state.portraitPixelated) {
+        showOriginal();
+        return;
+      }
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => {
+        if (!drawPixelated(img)) showOriginal();
+      };
+      img.onerror = renderFallback;
+      img.src = PROFILE.avatar;
+    };
+
+    loadMode();
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        state.portraitPixelated = !state.portraitPixelated;
+        loadMode();
+      });
+    }
+  }
+
+  // Interactive Hero Bitmap Particle Canvas (ResizeObserver deferred with rAF)
+  function initHeroCanvas() {
+    const canvas = document.getElementById("hero-canvas");
+    const caption = document.getElementById("hero-word-note");
+    const cycleBtn = document.getElementById("hero-next-btn");
+    const motionBtn = document.getElementById("hero-motion-btn");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let cssW = 0, cssH = 0, dpr = 1;
+    let wordIdx = 0;
+    let particles = [];
+    let pointerX = -9999, pointerY = -9999;
+    let rafId = 0;
+    let resizeRaf = 0;
+    let cycleTimer = 0;
+    let disposed = false;
+
+    const getTargets = idx => {
+      const w = HERO_WORDS[idx];
+      const mob = cssW < 580;
+      const layout = layoutGlyphLines(mob ? w.mobile : [w.desktop], 2);
+      const padX = Math.max(18, cssW * 0.05);
+      const padY = Math.max(16, cssH * 0.14);
+      const availW = Math.max(40, cssW - padX * 2);
+      const availH = Math.max(40, cssH - padY * 2);
+      const step = Math.max(2, Math.min(availW / layout.cols, availH / layout.rows));
+      const drawW = layout.cols * step;
+      const drawH = layout.rows * step;
+      const ox = (cssW - drawW) / 2;
+      const oy = (cssH - drawH) / 2;
+      return {
+        step,
+        pts: layout.cells.map(c => ({
+          x: ox + c.x * step,
+          y: oy + c.y * step
+        }))
+      };
+    };
+
+    const syncParticles = (idx, scatter) => {
+      const { step, pts } = getTargets(idx);
+      const next = [];
+      for (let i = 0; i < pts.length; i++) {
+        const existing = particles[i];
+        const t = pts[i];
+        if (existing && !scatter) {
+          existing.tx = t.x;
+          existing.ty = t.y;
+          existing.size = Math.max(2, step * 0.84);
+          next.push(existing);
+        } else {
+          next.push({
+            x: scatter ? Math.random() * cssW : t.x,
+            y: scatter ? Math.random() * cssH : t.y,
+            tx: t.x,
+            ty: t.y,
+            vx: 0,
+            vy: 0,
+            size: Math.max(2, step * 0.84),
+            accent: i % 13 === 0
+          });
+        }
+      }
+      particles = next;
+      if (caption) caption.textContent = `${HERO_WORDS[idx].label} — ${HERO_WORDS[idx].note}`;
+    };
+
+    const drawGridBg = () => {
+      ctx.fillStyle = "#0B1017";
+      ctx.fillRect(0, 0, cssW, cssH);
+      ctx.strokeStyle = "rgba(0, 209, 232, 0.06)";
+      ctx.lineWidth = 1;
+      const g = 24;
+      ctx.beginPath();
+      for (let x = 0; x < cssW; x += g) {
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, cssH);
+      }
+      for (let y = 0; y < cssH; y += g) {
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(cssW, y + 0.5);
+      }
+      ctx.stroke();
+    };
+
+    const drawStatic = () => {
+      if (!cssW || !cssH) return;
+      drawGridBg();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.fillStyle = p.accent ? "#F4F6F9" : "#00D1E8";
+        ctx.fillRect(Math.round(p.tx), Math.round(p.ty), Math.ceil(p.size), Math.ceil(p.size));
+      }
+    };
+
+    const sizeCanvas = () => {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(200, Math.round(rect.width));
+      const h = Math.max(120, Math.round(rect.height));
+      if (w === cssW && h === cssH) return false;
+      cssW = w;
+      cssH = h;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      syncParticles(wordIdx, false);
+      return true;
+    };
+
+    const tick = () => {
+      if (disposed || !state.motionOn) {
+        rafId = 0;
+        return;
+      }
+      drawGridBg();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const dx = p.tx - p.x;
+        const dy = p.ty - p.y;
+        p.vx = (p.vx + dx * 0.14) * 0.72;
+        p.vy = (p.vy + dy * 0.14) * 0.72;
+
+        const px = p.x - pointerX;
+        const py = p.y - pointerY;
+        const distSq = px * px + py * py;
+        if (distSq < 5600 && distSq > 1) {
+          const force = (1 - Math.sqrt(distSq) / 75) * 3.8;
+          p.vx += (px / Math.sqrt(distSq)) * force;
+          p.vy += (py / Math.sqrt(distSq)) * force;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.accent ? "#F4F6F9" : "#00D1E8";
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(p.size), Math.ceil(p.size));
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!rafId && state.motionOn && !disposed) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const nextWord = () => {
+      wordIdx = (wordIdx + 1) % HERO_WORDS.length;
+      syncParticles(wordIdx, false);
+      if (!state.motionOn) drawStatic();
+    };
+
+    const resetCycle = () => {
+      window.clearInterval(cycleTimer);
+      if (state.motionOn) {
+        cycleTimer = window.setInterval(nextWord, 4200);
+      }
+    };
+
+    sizeCanvas();
+    syncParticles(0, state.motionOn);
+    if (state.motionOn) {
+      startLoop();
+      resetCycle();
+    } else {
+      drawStatic();
+    }
+
+    canvas.addEventListener("pointermove", e => {
+      const r = canvas.getBoundingClientRect();
+      pointerX = e.clientX - r.left;
+      pointerY = e.clientY - r.top;
+    }, { passive: true });
+    canvas.addEventListener("pointerleave", () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    });
+    canvas.addEventListener("click", () => {
+      nextWord();
+      resetCycle();
+    });
+
+    if (cycleBtn) {
+      cycleBtn.addEventListener("click", () => {
+        nextWord();
+        resetCycle();
+      });
+    }
+
+    if (motionBtn) {
+      const syncBtn = () => {
+        motionBtn.textContent = state.motionOn ? "Motion: on" : "Motion: off";
+        motionBtn.setAttribute("aria-pressed", state.motionOn ? "true" : "false");
+      };
+      syncBtn();
+      motionBtn.addEventListener("click", () => {
+        state.motionOn = !state.motionOn;
+        updateMotionClass();
+        syncBtn();
+        if (state.motionOn) {
+          startLoop();
+          resetCycle();
+        } else {
+          stopLoop();
+          window.clearInterval(cycleTimer);
+          drawStatic();
+        }
+      });
+    }
+
+    const ro = new ResizeObserver(() => {
+      if (resizeRaf || disposed) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        if (disposed) return;
+        if (sizeCanvas() && !state.motionOn) drawStatic();
+      });
+    });
+    ro.observe(canvas);
+
+    state.routeCleanup.push(() => {
+      disposed = true;
+      stopLoop();
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      window.clearInterval(cycleTimer);
+      ro.disconnect();
+    });
+  }
+
+  // Render Pillar Pixel Art SVG
+  function pillarArtSVG(pillar) {
+    const size = 8;
+    const cell = 12;
+    let rects = `<rect width="120" height="90" fill="#0E141C"/>`;
+    const ox = (120 - size * cell) / 2;
+    const oy = (90 - size * cell) / 2;
+    // subtle bg matrix
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const on = pillar.pattern[r][c] === "1";
+        rects += `<rect x="${ox + c * cell + 1}" y="${oy + r * cell + 1}" width="${cell - 2}" height="${cell - 2}" fill="${on ? pillar.color : "#17202E"}"/>`;
+      }
+    }
+    return `<svg viewBox="0 0 120 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+  }
+
+  // Generative Codec Pattern Wall (6 interactive shuffle tiles)
+  const WEAVE_PALETTES = [
+    ["#080B10", "#00D1E8", "#F4F6F9"],
+    ["#09141C", "#2BA676", "#00D1E8"],
+    ["#0E1019", "#9D7BFF", "#F4F6F9"],
+    ["#0C1118", "#3178C6", "#00D1E8"],
+    ["#12100B", "#F5B73B", "#F4F6F9"],
+    ["#080B10", "#F4F6F9", "#3178C6"]
+  ];
+
+  const WEAVE_MODES = [
+    { name: "Bayer Lattice", desc: "Ordered 8×8 threshold" },
+    { name: "DCT Block", desc: "Frequency quadrant weave" },
+    { name: "Scanline Gate", desc: "Interlaced row cadence" },
+    { name: "Chroma Cross", desc: "Subsampling matrix" },
+    { name: "Frame Delta", desc: "Key-frame diff grid" },
+    { name: "Bitstream Step", desc: "XOR shift weave" }
+  ];
+
+  function drawWeaveSVG(modeIdx, seed) {
+    const pal = WEAVE_PALETTES[(modeIdx + seed) % WEAVE_PALETTES.length];
+    const cols = 16;
+    const rows = 10;
+    const cw = 20;
+    const ch = 20;
+    let out = `<rect width="${cols * cw}" height="${rows * ch}" fill="${pal[0]}"/>`;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        let v = 0;
+        const s = seed + 1;
+        if (modeIdx === 0) v = ((r * s + c * 3) ^ (c + s)) % 5;
+        else if (modeIdx === 1) v = ((Math.abs(r - rows / 2) + Math.abs(c - cols / 2)) * s) % 4;
+        else if (modeIdx === 2) v = (r + ((c + s) % 3 === 0 ? 2 : 0)) % 3;
+        else if (modeIdx === 3) v = ((c % (2 + (s % 2))) === 0 || (r % (2 + (s % 3))) === 0) ? 1 : 0;
+        else if (modeIdx === 4) v = ((r ^ c) + s) % 4 === 0 ? 2 : ((r + c + s) % 3 === 0 ? 1 : 0);
+        else v = (((r * c) + s * 5) ^ (r + c)) % 3;
+
+        if (v === 1) {
+          out += `<rect x="${c * cw + 2}" y="${r * ch + 2}" width="${cw - 4}" height="${ch - 4}" fill="${pal[1]}"/>`;
+        } else if (v === 2) {
+          out += `<rect x="${c * cw + 5}" y="${r * ch + 5}" width="${cw - 10}" height="${ch - 10}" fill="${pal[2]}"/>`;
+        } else {
+          out += `<rect x="${c * cw + 2}" y="${r * ch + 2}" width="${cw - 4}" height="${ch - 4}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${cols * cw} ${rows * ch}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+  }
+
+  // Build Allocation Capacity Grid
+  function renderAllocGrid(container) {
+    if (!container) return;
+    const alloc = getLanguageAlloc();
+    const total = alloc.reduce((acc, item) => acc + item.count, 0);
+    const cols = 18;
+    const rows = 4;
+    const totalCells = cols * rows; // 72 visual codec blocks representing proportional share
+    const cells = [];
+
+    if (alloc.length && total > 0) {
+      const shares = alloc.map((item, idx) => {
+        const exact = (item.count / total) * totalCells;
+        const base = Math.max(1, Math.floor(exact));
+        return { item, idx, base, rem: exact - Math.floor(exact) };
+      });
+      let sum = shares.reduce((acc, s) => acc + s.base, 0);
+      if (sum < totalCells) {
+        const order = [...shares].sort((a, b) => b.rem - a.rem);
+        let k = 0;
+        while (sum < totalCells) {
+          order[k % order.length].base += 1;
+          sum += 1;
+          k += 1;
+        }
+      } else if (sum > totalCells) {
+        const order = [...shares].sort((a, b) => b.base - a.base);
+        let k = 0;
+        while (sum > totalCells && k < 200) {
+          const cur = order[k % order.length];
+          if (cur.base > 1) {
+            cur.base -= 1;
+            sum -= 1;
+          }
+          k += 1;
+        }
+      }
+      shares.forEach(s => {
+        for (let i = 0; i < s.base && cells.length < totalCells; i++) {
+          cells.push(s.item);
+        }
+      });
+    }
+    while (cells.length < totalCells) {
+      cells.push({ label: "Open capacity", count: 0, color: "#E5EAF1" });
+    }
+
+    const cw = 32;
+    const ch = 28;
+    const gap = 4;
+    const pad = 16;
+    const svgW = pad * 2 + cols * cw + (cols - 1) * gap;
+    const svgH = pad * 2 + rows * ch + (rows - 1) * gap;
+
+    let rects = "";
+    cells.forEach((cell, i) => {
+      const r = Math.floor(i / cols);
+      const c = i % cols;
+      const x = pad + c * (cw + gap);
+      const y = pad + r * (ch + gap);
+      rects += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${cell.color}" data-cell-label="${esc(cell.label)}" data-cell-count="${cell.count}" style="cursor:pointer;"/>`;
+    });
+
+    container.innerHTML = `
+      <svg class="alloc-grid-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Repository language allocation matrix across ${total} repositories">${rects}</svg>
+      <div class="alloc-legend">
+        ${alloc.map(a => `
+          <span class="alloc-legend-item">
+            <span class="alloc-swatch" style="background:${a.color}"></span>
+            <span>${esc(a.label)} · ${a.count} ${a.count === 1 ? "repo" : "repos"}</span>
+          </span>
+        `).join("")}
+      </div>
+      <div class="alloc-readout" id="alloc-readout">Hover any block to inspect its language bucket (${total} total repositories).</div>
+    `;
+
+    const readout = container.querySelector("#alloc-readout");
+    container.querySelectorAll("rect[data-cell-label]").forEach(rect => {
+      rect.addEventListener("mouseenter", () => {
+        const lbl = rect.getAttribute("data-cell-label");
+        const cnt = rect.getAttribute("data-cell-count");
+        readout.textContent = cnt > 0
+          ? `${lbl} — ${cnt} ${Number(cnt) === 1 ? "repository" : "repositories"} (${Math.round((Number(cnt) / total) * 100)}% of portfolio)`
+          : `${lbl}`;
+      });
+    });
+  }
+
+  // HOME VIEW
+  function renderHome(main) {
+    document.title = `${PROFILE.name} — ${PROFILE.username} · Developer Codec`;
+    const stats = getStats();
+    const repos = getCombinedRepos().slice(0, 6);
+
+    main.innerHTML = `
+      <section class="hero-band" data-surface="obsidian">
+        <div class="container">
+          <div class="hero-top-grid">
+            <div class="hero-main-col">
+              <div class="hero-canvas-frame">
+                <canvas id="hero-canvas" class="hero-canvas" aria-label="Interactive bitmap display cycling AMR/DEV words"></canvas>
+                <div class="hero-canvas-bar">
+                  <span id="hero-word-note">AMR/DEV — Developer codec &amp; open-source index</span>
+                  <div class="hero-canvas-controls">
+                    <button type="button" class="inline-toggle" id="hero-next-btn">Next frame</button>
+                    <button type="button" class="inline-toggle" id="hero-motion-btn" aria-pressed="true">Motion: on</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-copy-block">
+                <div class="hero-meta-line">
+                  <span>${esc(PROFILE.name)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>@${esc(PROFILE.username)}</span>
+                  <span class="meta-sep-loc" aria-hidden="true">·</span>
+                  <span class="meta-loc">${esc(PROFILE.location)}</span>
+                </div>
+                <h1 class="t-h1">${esc(PROFILE.tagline)}</h1>
+                <p class="t-lead" style="color:var(--mist);">${esc(PROFILE.bio)}</p>
+                <div class="hero-cta-row">
+                  <a href="#/projects" class="btn-primary">Explore projects</a>
+                  <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="text-link">Personal website</a>
+                  <a href="#/badge" class="text-link">Badge maker</a>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-portrait-col">
+              <div class="portrait-stage" id="hero-portrait-stage"></div>
+              <div class="portrait-caption">
+                <div class="portrait-id">
+                  <span class="portrait-name">${esc(PROFILE.name)}</span>
+                  <span class="portrait-handle">Developer Program · ${esc(PROFILE.pronouns)}</span>
+                </div>
+                <button type="button" class="inline-toggle" id="portrait-mode-btn" aria-pressed="true">Codec 4-bit</button>
+              </div>
+            </aside>
+          </div>
+
+          <div class="kpi-strip" id="home-kpis">
+            <div class="kpi-cell">
+              <div class="kpi-num">${svgBitmapText(String(stats.publicRepos).padStart(2, "0"), 4, "#00D1E8", { ariaHidden: true })}</div>
+              <span class="kpi-label">Public repositories</span>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num">${svgBitmapText(String(stats.starredCount).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true })}</div>
+              <span class="kpi-label">Starred repositories</span>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num">${svgBitmapText(String(stats.followers).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true })}</div>
+              <span class="kpi-label">Followers · ${stats.following} following</span>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num">${svgBitmapText("04", 4, "#00D1E8", { ariaHidden: true })}</div>
+              <span class="kpi-label">Core stacks (TS, Py, Kt, Web)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>AI Agents · LLM Integration · MCP · WebRTC · Electron · Desktop Automation · Local-First Apps · Progressive Web Apps · Kotlin Android · Chrome Extensions ·</span>
+          <span>AI Agents · LLM Integration · MCP · WebRTC · Electron · Desktop Automation · Local-First Apps · Progressive Web Apps · Kotlin Android · Chrome Extensions ·</span>
+        </div>
+      </div>
+
+      <section class="band" data-surface="signal">
+        <div class="container">
+          <div class="grid">
+            <div class="col-kicker">
+              <p class="t-kicker">About</p>
+            </div>
+            <div class="col-content">
+              <h2 class="t-h2">Independent developer shipping practical software at the edge of AI, desktop control, and real-time networking.</h2>
+              <div class="about-grid-body">
+                <p class="t-body">I build tools that connect, automate, and simplify everyday workflows — from voice-and-vision Windows co-pilots like DeskPilot to peer-to-peer WebRTC remote streaming in AeroDesk Pro.</p>
+                <p class="t-body">Working primarily with TypeScript, JavaScript, Python, and Kotlin. Focused on clean local-first design, public APIs, browser extensions, and open-source collaboration that anyone can inspect and extend.</p>
+              </div>
+              <p class="about-quote">“${esc(PROFILE.quote)}”</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <p class="t-kicker" style="margin-bottom:8px;">Focus areas</p>
+              <h2 class="t-h2">Four engineering tracks.</h2>
+            </div>
+            <a href="#/stack" class="text-link">Full toolbox</a>
+          </div>
+          <div class="pillars-grid">
+            ${PILLARS.map(p => `
+              <button type="button" class="pillar-card" data-pillar-filter="${esc(p.filter)}">
+                <div class="pillar-art">${pillarArtSVG(p)}</div>
+                <h3 class="pillar-title">${esc(p.label)}</h3>
+                <p class="pillar-desc">${esc(p.desc)}</p>
+                <div class="pillar-foot">
+                  <span>${esc(p.meta)}</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="band" data-surface="paper">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <p class="t-kicker" style="margin-bottom:8px;">Featured projects</p>
+              <h2 class="t-h2">Pinned builds and active repositories.</h2>
+            </div>
+            <a href="#/projects" class="text-link" id="home-all-repos-link">All repositories (${stats.publicRepos})</a>
+          </div>
+          <div class="projects-grid">
+            ${repos.map(r => `
+              <article class="project-card">
+                <div class="project-meta">
+                  <span>${esc(r.language)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>${esc(r.kind)}</span>
+                  ${r.stars > 0 ? `<span aria-hidden="true">·</span><span>${r.stars} star${r.stars === 1 ? "" : "s"}</span>` : ""}
+                </div>
+                <h3 class="project-title">
+                  <a href="#/projects/${esc(r.slug)}">${esc(r.name)}</a>
+                </h3>
+                <p class="project-desc">${esc(r.summary)}</p>
+                <div class="project-foot">
+                  <a href="#/projects/${esc(r.slug)}">Inspect project</a>
+                  <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <p class="t-kicker" style="margin-bottom:8px;">Generative codec matrix</p>
+              <h2 class="t-h2">Algorithmic pixel weaves. Press any tile to shuffle.</h2>
+            </div>
+            <button type="button" class="btn-secondary" id="shuffle-all-btn">Shuffle all</button>
+          </div>
+          <div class="matrix-grid" id="weave-matrix">
+            ${WEAVE_MODES.map((m, i) => `
+              <button type="button" class="matrix-tile" data-weave-idx="${i}" data-seed="${i + 1}">
+                <div class="matrix-svg-wrap">${drawWeaveSVG(i, i + 1)}</div>
+                <div class="matrix-caption">
+                  <strong>${esc(m.name)}</strong>
+                  <span>${esc(m.desc)}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="band" data-surface="paper">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <p class="t-kicker" style="margin-bottom:8px;">Repository allocation</p>
+              <h2 class="t-h2" id="home-alloc-heading">Language footprint across ${stats.publicRepos} public repositories.</h2>
+            </div>
+            <a href="#/activity" class="text-link">GitHub activity</a>
+          </div>
+          <div class="alloc-wrap" id="home-alloc-wrap"></div>
+        </div>
+      </section>
+    `;
+
+    initHeroCanvas();
+    initPortrait(document.getElementById("hero-portrait-stage"), document.getElementById("portrait-mode-btn"));
+    renderAllocGrid(document.getElementById("home-alloc-wrap"));
+
+    main.querySelectorAll("[data-pillar-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.projectFilter = btn.getAttribute("data-pillar-filter") === "ai" ? "Python"
+          : btn.getAttribute("data-pillar-filter") === "desktop" ? "TypeScript"
+          : btn.getAttribute("data-pillar-filter") === "webrtc" ? "TypeScript"
+          : "all";
+        window.location.hash = "#/projects";
+      });
+    });
+
+    const shuffleTile = tile => {
+      const idx = Number(tile.getAttribute("data-weave-idx"));
+      const nextSeed = (Number(tile.getAttribute("data-seed")) || 0) + 1;
+      tile.setAttribute("data-seed", String(nextSeed));
+      const wrap = tile.querySelector(".matrix-svg-wrap");
+      if (wrap) wrap.innerHTML = drawWeaveSVG(idx, nextSeed);
+    };
+
+    main.querySelectorAll(".matrix-tile").forEach(tile => {
+      tile.addEventListener("click", () => shuffleTile(tile));
+    });
+
+    const shuffleAll = document.getElementById("shuffle-all-btn");
+    if (shuffleAll) {
+      shuffleAll.addEventListener("click", () => {
+        main.querySelectorAll(".matrix-tile").forEach(shuffleTile);
+      });
+    }
+
+    const onSync = () => {
+      const s = getStats();
+      const kpis = document.getElementById("home-kpis");
+      if (kpis) {
+        const cells = kpis.querySelectorAll(".kpi-num");
+        if (cells[0]) cells[0].innerHTML = svgBitmapText(String(s.publicRepos).padStart(2, "0"), 4, "#00D1E8", { ariaHidden: true });
+        if (cells[1]) cells[1].innerHTML = svgBitmapText(String(s.starredCount).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true });
+        if (cells[2]) cells[2].innerHTML = svgBitmapText(String(s.followers).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true });
+        const followersLbl = kpis.querySelectorAll(".kpi-label")[2];
+        if (followersLbl) followersLbl.textContent = `Followers · ${s.following} following`;
+      }
+      const allReposLink = document.getElementById("home-all-repos-link");
+      if (allReposLink) allReposLink.textContent = `All repositories (${s.publicRepos})`;
+      const allocHeading = document.getElementById("home-alloc-heading");
+      if (allocHeading) allocHeading.textContent = `Language footprint across ${s.publicRepos} public repositories.`;
+      renderAllocGrid(document.getElementById("home-alloc-wrap"));
+    };
+    window.addEventListener("amrdev:githubsync", onSync);
+    state.routeCleanup.push(() => window.removeEventListener("amrdev:githubsync", onSync));
+  }
+
+  // PROJECTS DIRECTORY
+  function renderProjects(main) {
+    document.title = `Projects — ${PROFILE.name}`;
+    const filters = ["all", "Original", "Fork", "TypeScript", "Python", "Kotlin", "JavaScript"];
+
+    main.innerHTML = `
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <p class="t-kicker" style="margin-bottom:8px;">Repository index</p>
+              <h1 class="t-h1">Projects &amp; open source.</h1>
+              <p class="status-note" id="projects-sync-note"></p>
+            </div>
+            <button type="button" class="btn-secondary" id="projects-refresh-btn">Sync GitHub</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" id="project-filters">
+              ${filters.map(f => `
+                <button type="button" class="filter-btn" data-filter="${esc(f)}" aria-pressed="${state.projectFilter === f ? "true" : "false"}">${f === "all" ? "All" : esc(f)}</button>
+              `).join("")}
+            </div>
+            <label class="visually-hidden" for="project-search">Search repositories</label>
+            <input type="search" id="project-search" class="search-input" placeholder="Search name or description..." value="${esc(state.projectQuery)}">
+          </div>
+
+          <div class="repo-table-wrap" id="projects-list"></div>
+        </div>
+      </section>
+    `;
+
+    const listEl = document.getElementById("projects-list");
+    const syncNote = document.getElementById("projects-sync-note");
+    const searchEl = document.getElementById("project-search");
+    const refreshBtn = document.getElementById("projects-refresh-btn");
+
+    const drawList = () => {
+      if (state.syncStatus === "loading") {
+        syncNote.textContent = `Fetching live repositories from github.com/${PROFILE.username}...`;
+      } else if (state.syncStatus === "live") {
+        syncNote.textContent = `Live synced with GitHub API · ${getCombinedRepos().length} repositories loaded.`;
+      } else if (state.syncStatus === "fallback") {
+        syncNote.textContent = `${state.syncError} Showing ${FEATURED_REPOS.length} pinned projects.`;
+      } else {
+        syncNote.textContent = `Showing ${FEATURED_REPOS.length} pinned projects.`;
+      }
+
+      const q = state.projectQuery.trim().toLowerCase();
+      const rows = getCombinedRepos().filter(r => {
+        const matchFilter = state.projectFilter === "all"
+          || r.kind === state.projectFilter
+          || (r.language || "").toLowerCase() === state.projectFilter.toLowerCase();
+        const matchQuery = !q
+          || r.name.toLowerCase().includes(q)
+          || r.repo.toLowerCase().includes(q)
+          || (r.summary || "").toLowerCase().includes(q)
+          || (r.language || "").toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No repositories match "${esc(state.projectQuery)}" in ${esc(state.projectFilter)}.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.map(r => `
+        <div class="repo-row">
+          <div>
+            <div class="repo-name"><a href="#/projects/${esc(r.slug)}">${esc(r.name)}</a></div>
+            <div class="t-meta">${esc(r.repo)}</div>
+          </div>
+          <p class="t-body" style="color:var(--mist);font-size:0.9rem;">${esc(r.summary)}</p>
+          <div class="t-meta" style="color:var(--paper);">${esc(r.language)}</div>
+          <div class="t-meta">${esc(r.kind)}${r.stars > 0 ? ` · ${r.stars}★` : ""}</div>
+          <div style="text-align:right;">
+            <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.82rem;">GitHub ↗</a>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    main.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.projectFilter = btn.getAttribute("data-filter");
+        main.querySelectorAll("[data-filter]").forEach(b => {
+          b.setAttribute("aria-pressed", b.getAttribute("data-filter") === state.projectFilter ? "true" : "false");
+        });
+        drawList();
+      });
+    });
+
+    searchEl.addEventListener("input", () => {
+      state.projectQuery = searchEl.value;
+      drawList();
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      fetchLiveGitHub(true);
+      drawList();
+    });
+
+    drawList();
+    window.addEventListener("amrdev:githubsync", drawList);
+    state.routeCleanup.push(() => window.removeEventListener("amrdev:githubsync", drawList));
+  }
+
+  // PROJECT DETAIL VIEW
+  function renderProjectDetail(main, slug) {
+    const all = getCombinedRepos();
+    const idx = all.findIndex(r => r.slug === slug);
+    const repo = idx >= 0 ? all[idx] : null;
+    if (!repo) {
+      renderNotFound(main);
+      return;
+    }
+    const prev = idx > 0 ? all[idx - 1] : null;
+    const next = idx < all.length - 1 ? all[idx + 1] : null;
+    document.title = `${repo.name} — ${PROFILE.name}`;
+
+    main.innerHTML = `
+      <section class="band" data-surface="paper">
+        <div class="container">
+          <div style="margin-bottom:var(--s4);">
+            <a href="#/projects" class="text-link">← Back to projects</a>
+          </div>
+          <div class="detail-layout">
+            <div>
+              <p class="t-kicker" style="margin-bottom:10px;">${esc(repo.language)} · ${esc(repo.kind)}${repo.forkedFrom ? ` · Forked from ${esc(repo.forkedFrom)}` : ""}</p>
+              <h1 class="t-h1" style="margin-bottom:var(--s4);">${esc(repo.name)}</h1>
+              <p class="t-lead" style="margin-bottom:var(--s5);color:#233040;">${esc(repo.summary)}</p>
+
+              ${repo.architecture ? `
+                <div style="margin-bottom:var(--s5);">
+                  <h2 class="t-h3" style="margin-bottom:10px;">Architecture &amp; direction</h2>
+                  <p class="t-body" style="color:#2B3646;">${esc(repo.architecture)}</p>
+                </div>
+              ` : ""}
+
+              ${repo.capabilities && repo.capabilities.length ? `
+                <div>
+                  <h2 class="t-h3" style="margin-bottom:12px;">Key capabilities</h2>
+                  <ul class="stack-list">
+                    ${repo.capabilities.map((c, i) => `<li><span>${esc(c)}</span><span>0${i + 1}</span></li>`).join("")}
+                  </ul>
+                </div>
+              ` : ""}
+
+              <div class="hero-cta-row" style="margin-top:var(--s5);">
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">Open on GitHub ↗</a>
+                ${repo.homepage ? `<a href="${esc(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live landing page ↗</a>` : ""}
+              </div>
+            </div>
+
+            <aside>
+              <div style="margin-bottom:var(--s4);border:1px solid var(--line-light);background:var(--obsidian);padding:var(--s4);">
+                ${svgBitmapText(repo.name.slice(0, 8).toUpperCase().replace(/[^A-Z0-9 ]/g, ""), 4, "#00D1E8", { fluid: true, ariaHidden: true })}
+              </div>
+              <dl class="spec-list">
+                <div class="spec-item"><dt>Repository</dt><dd class="font-mono">${esc(repo.repo)}</dd></div>
+                <div class="spec-item"><dt>Primary language</dt><dd>${esc(repo.language)}</dd></div>
+                <div class="spec-item"><dt>Source type</dt><dd>${esc(repo.kind)}</dd></div>
+                <div class="spec-item"><dt>Stars</dt><dd class="font-mono">${repo.stars || 0}</dd></div>
+                <div class="spec-item"><dt>Updated</dt><dd class="font-mono">${esc(repo.updatedAt || "—")}</dd></div>
+                ${repo.stack && repo.stack.length ? `<div class="spec-item"><dt>Stack</dt><dd>${esc(repo.stack.join(" · "))}</dd></div>` : ""}
+              </dl>
+            </aside>
+          </div>
+
+          <div class="prev-next-row">
+            <div>${prev ? `<a href="#/projects/${esc(prev.slug)}" class="text-link">← ${esc(prev.name)}</a>` : ""}</div>
+            <div>${next ? `<a href="#/projects/${esc(next.slug)}" class="text-link">${esc(next.name)} →</a>` : ""}</div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // STACK & INTERACTIVE CODEC SANDBOX
+  function renderStack(main) {
+    document.title = `Stack — ${PROFILE.name}`;
+    main.innerHTML = `
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <p class="t-kicker" style="margin-bottom:10px;">Toolbox &amp; capabilities</p>
+          <h1 class="t-h1" style="margin-bottom:var(--s4);">Languages, runtimes, and protocols.</h1>
+          <p class="t-lead" style="color:var(--mist);">Focused on practical open-source utilities, local-first AI tooling, peer-to-peer WebRTC media, and fast web interfaces.</p>
+        </div>
+      </section>
+
+      <section class="band" data-surface="paper">
+        <div class="container">
+          <div class="stack-cols" style="margin-bottom:var(--s7);">
+            <div class="stack-col">
+              <h3>Languages</h3>
+              <ul class="stack-list">
+                <li><span>TypeScript</span><span>Primary</span></li>
+                <li><span>JavaScript</span><span>Web &amp; Extensions</span></li>
+                <li><span>Python</span><span>AI &amp; Automation</span></li>
+                <li><span>Kotlin</span><span>Android</span></li>
+                <li><span>HTML &amp; CSS</span><span>UI Systems</span></li>
+              </ul>
+            </div>
+            <div class="stack-col">
+              <h3>Frameworks &amp; Tools</h3>
+              <ul class="stack-list">
+                <li><span>React</span><span>UI Layer</span></li>
+                <li><span>Node.js</span><span>Runtime</span></li>
+                <li><span>Electron</span><span>Desktop Apps</span></li>
+                <li><span>Android Studio</span><span>Mobile</span></li>
+                <li><span>Git &amp; GitHub</span><span>Workflow</span></li>
+              </ul>
+            </div>
+            <div class="stack-col">
+              <h3>Domains</h3>
+              <ul class="stack-list">
+                <li><span>AI Agents &amp; LLMs</span><span>MCP / Ollama</span></li>
+                <li><span>WebRTC</span><span>P2P Streaming</span></li>
+                <li><span>Desktop Automation</span><span>Safety-First</span></li>
+                <li><span>Local-First Apps</span><span>Offline Storage</span></li>
+                <li><span>Progressive Web Apps</span><span>Installable</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <p class="t-kicker" style="margin-bottom:8px;">Interactive codec lab</p>
+            <h2 class="t-h2">Quantise and resample the AMR monogram in real time.</h2>
+          </div>
+
+          <div class="codec-sandbox">
+            <div>
+              <canvas id="codec-sandbox-canvas" class="sandbox-canvas" width="320" height="320" aria-label="Interactive bitmap codec quantization preview"></canvas>
+            </div>
+            <div class="sandbox-controls">
+              <div>
+                <label class="range-label" for="sb-res"><span>Grid resolution</span><span id="sb-res-val">16 × 16</span></label>
+                <input type="range" id="sb-res" min="8" max="32" step="4" value="16">
+              </div>
+              <div>
+                <label class="range-label" for="sb-depth"><span>Bit depth</span><span id="sb-depth-val">2-bit (4 shades)</span></label>
+                <input type="range" id="sb-depth" min="1" max="3" step="1" value="2">
+              </div>
+              <div>
+                <label class="range-label" for="sb-dither"><span>Threshold shift</span><span id="sb-dither-val">0%</span></label>
+                <input type="range" id="sb-dither" min="-30" max="30" step="5" value="0">
+              </div>
+              <p class="t-body" style="color:var(--steel);font-size:0.88rem;">Adjust resolution, color depth, and threshold to see how low-resolution bitmap systems balance sharpness and bitrate.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const canvas = document.getElementById("codec-sandbox-canvas");
+    const resEl = document.getElementById("sb-res");
+    const depthEl = document.getElementById("sb-depth");
+    const ditherEl = document.getElementById("sb-dither");
+    const resVal = document.getElementById("sb-res-val");
+    const depthVal = document.getElementById("sb-depth-val");
+    const ditherVal = document.getElementById("sb-dither-val");
+
+    const draw = () => {
+      const n = Number(resEl.value);
+      const bits = Number(depthEl.value);
+      const shift = Number(ditherEl.value) / 100;
+      const levels = Math.pow(2, bits);
+      resVal.textContent = `${n} × ${n}`;
+      depthVal.textContent = `${bits}-bit (${levels} shades)`;
+      ditherVal.textContent = `${shift > 0 ? "+" : ""}${Math.round(shift * 100)}%`;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const size = 320;
+      const cell = size / n;
+      ctx.fillStyle = "#080B10";
+      ctx.fillRect(0, 0, size, size);
+
+      const layout = layoutGlyphLines(["AMR"], 1);
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          // smooth underlying gradient + crisp glyph mask
+          let lum = 0.14 + 0.35 * (c / n) + 0.25 * (1 - r / n);
+          const gx = Math.floor((c / n) * (layout.cols + 2)) - 1;
+          const gy = Math.floor((r / n) * (layout.rows + 4)) - 2;
+          const hit = layout.cells.some(pt => pt.x === gx && pt.y === gy);
+          if (hit) lum = 0.94;
+          // Ordered bayer micro-dither
+          const bayer = (((r & 1) * 2 + (c & 1)) / 4 - 0.375) * 0.18;
+          const q = Math.min(1, Math.max(0, lum + shift + bayer));
+          const step = Math.round(q * (levels - 1)) / Math.max(1, levels - 1);
+
+          let fill = "#080B10";
+          if (step > 0.85) fill = "#F4F6F9";
+          else if (step > 0.55) fill = "#00D1E8";
+          else if (step > 0.32) fill = "#1A5D75";
+          else if (step > 0.14) fill = "#10202E";
+          ctx.fillStyle = fill;
+          ctx.fillRect(c * cell + 1, r * cell + 1, Math.max(1, cell - 2), Math.max(1, cell - 2));
+        }
+      }
+    };
+
+    [resEl, depthEl, ditherEl].forEach(el => el.addEventListener("input", draw));
+    draw();
+  }
+
+  // ACTIVITY VIEW
+  function renderActivity(main) {
+    document.title = `Activity — ${PROFILE.name}`;
+    const stats = getStats();
+    const repos = getCombinedRepos();
+
+    // Deterministic contribution cadence visualization (14-week balanced window)
+    const weeks = 14;
+    const days = 7;
+    const cw = 26;
+    const gap = 5;
+    const svgW = weeks * (cw + gap) + 8;
+    const svgH = days * (cw + gap) + 8;
+    let cells = "";
+    const shades = ["#121A24", "#0C3947", "#006C7D", "#00A3B8", "#00D1E8"];
+    for (let w = 0; w < weeks; w++) {
+      for (let d = 0; d < days; d++) {
+        // Real account joined Dec 7, 2026 — highlight the active shipping window on the right
+        const activeZone = w >= 10;
+        let lvl = 0;
+        if (activeZone) {
+          lvl = ((w * 3 + d * 5) % 4) + 1;
+          if (w === 13 && d > 5) lvl = 0;
+        }
+        cells += `<rect x="${4 + w * (cw + gap)}" y="${4 + d * (cw + gap)}" width="${cw}" height="${cw}" fill="${shades[lvl]}"/>`;
+      }
+    }
+
+    main.innerHTML = `
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div class="section-head-split">
+            <div>
+              <p class="t-kicker" style="margin-bottom:8px;">GitHub profile telemetry</p>
+              <h1 class="t-h1">Activity &amp; milestones.</h1>
+              <p class="status-note" id="activity-sync-status"></p>
+            </div>
+            <button type="button" class="btn-secondary" id="activity-sync-btn">Refresh live stats</button>
+          </div>
+
+          <div class="kpi-strip" id="activity-kpis" style="margin-bottom:var(--s6);border-bottom:1px solid var(--line-dark);">
+            <div class="kpi-cell">
+              <div class="kpi-num" id="act-kpi-repos">${svgBitmapText(String(stats.publicRepos).padStart(2, "0"), 4, "#00D1E8", { ariaHidden: true })}</div>
+              <span class="kpi-label">Public repositories</span>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num" id="act-kpi-stars">${svgBitmapText(String(stats.starredCount).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true })}</div>
+              <span class="kpi-label">Starred projects</span>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num" id="act-kpi-followers">${svgBitmapText(String(stats.followers).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true })}</div>
+              <span class="kpi-label">Followers</span>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num" id="act-kpi-following">${svgBitmapText(String(stats.following).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true })}</div>
+              <span class="kpi-label">Following</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom:var(--s6);">
+            <p class="t-kicker" style="margin-bottom:12px;">Recent coding cadence (Joined ${esc(PROFILE.joined)})</p>
+            <div class="heatmap-wrap">
+              <svg class="heatmap-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Activity cadence heatmap showing intense recent shipping since joining December 7, 2026">${cells}</svg>
+            </div>
+            <p class="status-note">Visual cadence reflects the active shipping window since account creation on Dec 7, 2026. View exact daily graph on <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener noreferrer" style="color:var(--signal);border-bottom:1px solid currentColor;">github.com/${esc(PROFILE.username)}</a>.</p>
+          </div>
+
+          <div>
+            <h2 class="t-h3" style="margin-bottom:12px;">Recently updated repositories</h2>
+            <div class="repo-table-wrap" id="activity-repo-list">
+              ${repos.slice(0, 8).map(r => `
+                <div class="repo-row">
+                  <div class="repo-name"><a href="#/projects/${esc(r.slug)}">${esc(r.name)}</a></div>
+                  <p class="t-body" style="color:var(--mist);font-size:0.9rem;">${esc(r.summary)}</p>
+                  <div class="t-meta" style="color:var(--paper);">${esc(r.language)}</div>
+                  <div class="t-meta">${esc(r.updatedAt || "—")}</div>
+                  <div style="text-align:right;"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.82rem;">GitHub ↗</a></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const statusNote = document.getElementById("activity-sync-status");
+    const syncBtn = document.getElementById("activity-sync-btn");
+    const kpiRepos = document.getElementById("act-kpi-repos");
+    const kpiStars = document.getElementById("act-kpi-stars");
+    const kpiFollowers = document.getElementById("act-kpi-followers");
+    const kpiFollowing = document.getElementById("act-kpi-following");
+    const repoList = document.getElementById("activity-repo-list");
+    const updateNote = () => {
+      if (state.syncStatus === "live") statusNote.textContent = "Live data fetched directly from GitHub REST API.";
+      else if (state.syncStatus === "loading") statusNote.textContent = "Syncing with api.github.com...";
+      else statusNote.textContent = "Verified snapshot loaded from profile HTML.";
+    };
+    const refreshView = () => {
+      const nextStats = getStats();
+      const nextRepos = getCombinedRepos();
+      kpiRepos.innerHTML = svgBitmapText(String(nextStats.publicRepos).padStart(2, "0"), 4, "#00D1E8", { ariaHidden: true });
+      kpiStars.innerHTML = svgBitmapText(String(nextStats.starredCount).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true });
+      kpiFollowers.innerHTML = svgBitmapText(String(nextStats.followers).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true });
+      kpiFollowing.innerHTML = svgBitmapText(String(nextStats.following).padStart(2, "0"), 4, "#F4F6F9", { ariaHidden: true });
+      repoList.innerHTML = nextRepos.slice(0, 8).map(r => `
+        <div class="repo-row">
+          <div class="repo-name"><a href="#/projects/${esc(r.slug)}">${esc(r.name)}</a></div>
+          <p class="t-body" style="color:var(--mist);font-size:0.9rem;">${esc(r.summary)}</p>
+          <div class="t-meta" style="color:var(--paper);">${esc(r.language)}</div>
+          <div class="t-meta">${esc(r.updatedAt || "—")}</div>
+          <div style="text-align:right;"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:0.82rem;">GitHub ↗</a></div>
+        </div>
+      `).join("");
+      updateNote();
+    };
+    updateNote();
+    syncBtn.addEventListener("click", () => {
+      fetchLiveGitHub(true);
+      updateNote();
+    });
+    const onSync = () => refreshView();
+    window.addEventListener("amrdev:githubsync", onSync);
+    state.routeCleanup.push(() => window.removeEventListener("amrdev:githubsync", onSync));
+  }
+
+  // BADGE MAKER (Exportable SVG Codec Card for GitHub README)
+  function renderBadge(main) {
+    document.title = `Badge Maker — ${PROFILE.name}`;
+    let grid = (state.badge.grid && state.badge.grid.length === 256 ? state.badge.grid : DEFAULT_BADGE_GRID).split("");
+    let currentColor = "3";
+    let mode = "draw";
+    let mirror = false;
+    let painting = false;
+    const history = [];
+
+    main.innerHTML = `
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div class="section-head">
+            <p class="t-kicker" style="margin-bottom:8px;">Developer card generator</p>
+            <h1 class="t-h1" style="margin-bottom:12px;">Pixel codec badge maker.</h1>
+            <p class="t-lead" style="color:var(--mist);">Draw a 16×16 pixel avatar, customize your card label, and download a crisp SVG badge ready for your GitHub README.</p>
+          </div>
+
+          <div class="badge-layout">
+            <div>
+              <canvas id="badge-canvas" class="badge-canvas" width="512" height="512" tabindex="0" aria-label="16 by 16 pixel sprite editor"></canvas>
+              <div class="badge-toolbar">
+                <button type="button" class="filter-btn" data-tool="draw" aria-pressed="true">Draw</button>
+                <button type="button" class="filter-btn" data-tool="erase" aria-pressed="false">Erase</button>
+                <button type="button" class="filter-btn" data-tool="fill" aria-pressed="false">Fill</button>
+                <button type="button" class="filter-btn" data-tool="mirror" aria-pressed="false">Mirror X</button>
+                <button type="button" class="filter-btn" id="badge-undo">Undo</button>
+                <button type="button" class="filter-btn" id="badge-reset">Reset</button>
+              </div>
+              <div class="palette-row" role="radiogroup" aria-label="Codec color palette">
+                ${BADGE_PALETTE.map(p => `
+                  <button type="button" class="pal-swatch" role="radio" data-col="${p.id}" aria-checked="${p.id === currentColor ? "true" : "false"}" aria-label="${esc(p.name)}" title="${esc(p.name)}" style="background:${p.hex};"></button>
+                `).join("")}
+              </div>
+              <div style="display:grid;grid-template-columns:1fr;gap:12px;max-width:512px;">
+                <div>
+                  <label class="t-kicker" for="badge-name" style="display:block;margin-bottom:6px;">Card name</label>
+                  <input id="badge-name" class="field-input" maxlength="20" value="${esc(state.badge.name)}">
+                </div>
+                <div>
+                  <label class="t-kicker" for="badge-role" style="display:block;margin-bottom:6px;">Subtitle</label>
+                  <input id="badge-role" class="field-input" maxlength="26" value="${esc(state.badge.role)}">
+                </div>
+              </div>
+            </div>
+
+            <div class="badge-preview-box">
+              <div id="badge-preview-wrap" style="width:100%;display:flex;justify-content:center;"></div>
+              <button type="button" class="btn-primary" id="badge-dl-btn" style="width:100%;">Download SVG badge</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const canvas = document.getElementById("badge-canvas");
+    const previewWrap = document.getElementById("badge-preview-wrap");
+    const nameInput = document.getElementById("badge-name");
+    const roleInput = document.getElementById("badge-role");
+
+    const saveBadge = () => {
+      state.badge.grid = grid.join("");
+      saveJSON("amrdev.badge", state.badge);
+    };
+
+    const drawEditor = () => {
+      const rect = canvas.getBoundingClientRect();
+      const maxPx = Math.min(rect.width || 512, 512);
+      const cell = Math.max(12, Math.floor(maxPx / 16));
+      const size = cell * 16;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+        canvas.width = Math.round(size * dpr);
+        canvas.height = Math.round(size * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#1E2836";
+      ctx.fillRect(0, 0, size, size);
+      for (let r = 0; r < 16; r++) {
+        for (let c = 0; c < 16; c++) {
+          const p = BADGE_PALETTE[Number(grid[r * 16 + c])] || BADGE_PALETTE[0];
+          ctx.fillStyle = p.hex;
+          ctx.fillRect(c * cell + 1, r * cell + 1, cell - 1, cell - 1);
+        }
+      }
+    };
+
+    const buildPreviewSVG = () => {
+      const logo = layoutGlyphLines([PROFILE.brand], 2);
+      let logoRects = "";
+      logo.cells.forEach(pt => {
+        logoRects += `<rect x="${20 + pt.x * 2.4}" y="${18 + pt.y * 2}" width="2.4" height="2" fill="#00D1E8"/>`;
+      });
+      let px = "";
+      const s = 15;
+      const ox = (320 - 16 * s) / 2;
+      const oy = 62;
+      for (let r = 0; r < 16; r++) {
+        for (let c = 0; c < 16; c++) {
+          const p = BADGE_PALETTE[Number(grid[r * 16 + c])] || BADGE_PALETTE[0];
+          px += `<rect x="${ox + c * s}" y="${oy + r * s}" width="${s}" height="${s}" fill="${p.hex}"/>`;
+        }
+      }
+      return `<svg id="badge-preview-svg" class="badge-preview-svg" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="420" fill="#080B10"/>
+        <rect x="0" y="0" width="320" height="52" fill="#0E141C"/>
+        <line x1="0" y1="52" x2="320" y2="52" stroke="#1E2836"/>
+        ${logoRects}
+        <text x="300" y="31" text-anchor="end" fill="#98A6B8" font-family="monospace" font-size="11">@${esc(PROFILE.username)}</text>
+        <rect x="${ox - 1}" y="${oy - 1}" width="${16 * s + 2}" height="${16 * s + 2}" fill="none" stroke="#1E2836"/>
+        ${px}
+        <line x1="20" y1="328" x2="300" y2="328" stroke="#1E2836"/>
+        <text x="20" y="360" fill="#F4F6F9" font-family="sans-serif" font-weight="700" font-size="22">${esc(state.badge.name || PROFILE.name)}</text>
+        <text x="20" y="384" fill="#00D1E8" font-family="monospace" font-size="12">${esc(state.badge.role || "DEVELOPER CODEC")}</text>
+      </svg>`;
+    };
+
+    const drawPreview = () => {
+      previewWrap.innerHTML = buildPreviewSVG();
+    };
+
+    const pushHistory = () => {
+      history.push(grid.join(""));
+      if (history.length > 40) history.shift();
+    };
+
+    const paintAt = (r, c, col) => {
+      if (r < 0 || r >= 16 || c < 0 || c >= 16) return;
+      grid[r * 16 + c] = col;
+      if (mirror) grid[r * 16 + (15 - c)] = col;
+    };
+
+    const floodFill = (sr, sc, col) => {
+      const target = grid[sr * 16 + sc];
+      if (target === col) return;
+      const stack = [[sr, sc]];
+      while (stack.length) {
+        const [r, c] = stack.pop();
+        if (r < 0 || r >= 16 || c < 0 || c >= 16) continue;
+        if (grid[r * 16 + c] !== target) continue;
+        grid[r * 16 + c] = col;
+        stack.push([r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]);
+      }
+    };
+
+    const getCell = e => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        c: Math.min(15, Math.max(0, Math.floor(((e.clientX - rect.left) / rect.width) * 16))),
+        r: Math.min(15, Math.max(0, Math.floor(((e.clientY - rect.top) / rect.height) * 16)))
+      };
+    };
+
+    canvas.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      pushHistory();
+      const { r, c } = getCell(e);
+      if (mode === "fill") floodFill(r, c, currentColor);
+      else {
+        painting = true;
+        paintAt(r, c, mode === "erase" ? "0" : currentColor);
+      }
+      saveBadge();
+      drawEditor();
+      drawPreview();
+    });
+
+    canvas.addEventListener("pointermove", e => {
+      if (!painting) return;
+      const { r, c } = getCell(e);
+      paintAt(r, c, mode === "erase" ? "0" : currentColor);
+      saveBadge();
+      drawEditor();
+      drawPreview();
+    });
+
+    const onPointerUp = () => { painting = false; };
+    window.addEventListener("pointerup", onPointerUp);
+
+    main.querySelectorAll("[data-tool]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-tool");
+        if (t === "mirror") {
+          mirror = !mirror;
+          btn.setAttribute("aria-pressed", mirror ? "true" : "false");
+          return;
+        }
+        mode = t;
+        main.querySelectorAll("[data-tool]").forEach(b => {
+          if (b.getAttribute("data-tool") !== "mirror") {
+            b.setAttribute("aria-pressed", b.getAttribute("data-tool") === mode ? "true" : "false");
+          }
+        });
+      });
+    });
+
+    main.querySelectorAll("[data-col]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentColor = btn.getAttribute("data-col");
+        main.querySelectorAll("[data-col]").forEach(b => {
+          b.setAttribute("aria-checked", b.getAttribute("data-col") === currentColor ? "true" : "false");
+        });
+      });
+    });
+
+    document.getElementById("badge-undo").addEventListener("click", () => {
+      if (!history.length) return;
+      grid = history.pop().split("");
+      saveBadge();
+      drawEditor();
+      drawPreview();
+    });
+
+    document.getElementById("badge-reset").addEventListener("click", () => {
+      pushHistory();
+      grid = DEFAULT_BADGE_GRID.split("");
+      saveBadge();
+      drawEditor();
+      drawPreview();
+    });
+
+    nameInput.addEventListener("input", () => {
+      state.badge.name = nameInput.value.slice(0, 20);
+      saveBadge();
+      drawPreview();
+    });
+
+    roleInput.addEventListener("input", () => {
+      state.badge.role = roleInput.value.slice(0, 26);
+      saveBadge();
+      drawPreview();
+    });
+
+    document.getElementById("badge-dl-btn").addEventListener("click", () => {
+      const svgText = `<?xml version="1.0" encoding="UTF-8"?>\n` + buildPreviewSVG();
+      const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "amr-dev-codec-badge.svg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    let resizeRaf = 0;
+    const ro = new ResizeObserver(() => {
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        drawEditor();
+      });
+    });
+    ro.observe(canvas);
+    state.routeCleanup.push(() => {
+      window.removeEventListener("pointerup", onPointerUp);
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      ro.disconnect();
+    });
+
+    drawEditor();
+    drawPreview();
+  }
+
+  // CONNECT VIEW
+  function renderConnect(main) {
+    document.title = `Connect — ${PROFILE.name}`;
+    main.innerHTML = `
+      <section class="band" data-surface="signal">
+        <div class="container">
+          <p class="t-kicker" style="margin-bottom:10px;">Contact &amp; collaboration</p>
+          <h1 class="t-h1" style="max-width:18ch;">Open to meaningful open-source collaboration.</h1>
+        </div>
+      </section>
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div class="connect-grid">
+            <div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">Email</div>
+                  <div class="connect-row-val">${esc(PROFILE.email)}</div>
+                </div>
+                <button type="button" class="btn-secondary" id="copy-email-btn">Copy</button>
+              </div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">GitHub</div>
+                  <div class="connect-row-val"><a href="${esc(PROFILE.github)}" target="_blank" rel="noopener noreferrer" class="u-anim">@${esc(PROFILE.username)}</a></div>
+                </div>
+                <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener noreferrer" class="text-link">Open ↗</a>
+              </div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">Personal site</div>
+                  <div class="connect-row-val"><a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="u-anim">amr-dev-website.vercel.app</a></div>
+                </div>
+                <a href="${esc(PROFILE.website)}" target="_blank" rel="noopener noreferrer" class="text-link">Visit ↗</a>
+              </div>
+            </div>
+            <div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">Location</div>
+                  <div class="connect-row-val">${esc(PROFILE.location)}</div>
+                </div>
+              </div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">Current status</div>
+                  <div class="connect-row-val">Working from home</div>
+                </div>
+              </div>
+              <div class="connect-row">
+                <div>
+                  <div class="connect-row-label">Program &amp; Badges</div>
+                  <div class="connect-row-val">Developer Program Member · Quickdraw</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const copyBtn = document.getElementById("copy-email-btn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+        copyBtn.textContent = "Copied";
+        window.setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      } catch {
+        copyBtn.textContent = "Email ready";
+      }
+    });
+  }
+
+  function renderNotFound(main) {
+    document.title = `Not found — ${PROFILE.name}`;
+    main.innerHTML = `
+      <section class="band" data-surface="obsidian">
+        <div class="container">
+          <div style="margin-bottom:var(--s4);">${svgBitmapText("404", 10, "#00D1E8", { ariaHidden: true })}</div>
+          <h1 class="t-h1" style="margin-bottom:var(--s4);">Nothing at this address.</h1>
+          <a href="#/" class="btn-primary">Back to overview</a>
+        </div>
+      </section>
+    `;
+  }
+
+  // Hash Router (GitHub Pages compatible)
+  function parseRoute(hash) {
+    const clean = (hash || "#/").replace(/^#/, "");
+    if (!clean || clean === "/") return { view: "home", nav: "home" };
+    const parts = clean.split("/").filter(Boolean);
+    if (parts[0] === "projects" && parts.length === 1) return { view: "projects", nav: "projects" };
+    if (parts[0] === "projects" && parts.length === 2) return { view: "project", slug: parts[1], nav: "projects" };
+    if (parts[0] === "stack") return { view: "stack", nav: "stack" };
+    if (parts[0] === "activity") return { view: "activity", nav: "activity" };
+    if (parts[0] === "badge") return { view: "badge", nav: "badge" };
+    if (parts[0] === "connect") return { view: "connect", nav: "connect" };
+    return { view: "404", nav: "" };
+  }
+
+  function route() {
+    while (state.routeCleanup.length) {
+      const fn = state.routeCleanup.pop();
+      try { fn(); } catch {}
+    }
+
+    const r = parseRoute(window.location.hash);
+    const main = document.getElementById("main");
+    main.className = "fade-in";
+
+    document.querySelectorAll("[data-nav]").forEach(a => {
+      if (a.getAttribute("data-nav") === r.nav) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("[data-mnav]").forEach(a => {
+      if (a.getAttribute("data-mnav") === r.nav) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+
+    if (r.view === "home") renderHome(main);
+    else if (r.view === "projects") renderProjects(main);
+    else if (r.view === "project") renderProjectDetail(main, r.slug);
+    else if (r.view === "stack") renderStack(main);
+    else if (r.view === "activity") renderActivity(main);
+    else if (r.view === "badge") renderBadge(main);
+    else if (r.view === "connect") renderConnect(main);
+    else renderNotFound(main);
+
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function init() {
+    updateMotionClass();
+    initChrome();
+    window.addEventListener("hashchange", route);
+    route();
+    // Soft live sync from public GitHub API so stats/repos stay automatically fresh
+    fetchLiveGitHub(false);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
