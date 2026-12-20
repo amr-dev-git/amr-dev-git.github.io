@@ -1,0 +1,65 @@
+<svg width="960" height="276" viewBox="0 0 960 276" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="276" fill="#080B10"/>
+  
+    <g>
+      <rect x="0" y="0" width="480" height="92" fill="#0E141C"/>
+      <rect x="0" y="0" width="480" height="2" fill="#00D1E8"/>
+      <text x="24" y="26" fill="#98A6B8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.06em">TYPESCRIPT · ORIGINAL · v0.2.0</text>
+      <text x="456" y="26" text-anchor="end" fill="#00D1E8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.05em">WIN INSTALLER ↓</text>
+      <text x="24" y="52" fill="#F4F6F9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="17">DeskPilot</text>
+      <text x="24" y="73" fill="#98A6B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">Voice &amp; vision Windows AI co-pilot with safety checks, macros &amp; MCP server.</text>
+      
+    </g>
+  
+    <g>
+      <rect x="480" y="0" width="480" height="92" fill="#080B10"/>
+      <rect x="480" y="0" width="480" height="2" fill="#2BA676"/>
+      <text x="504" y="26" fill="#98A6B8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.06em">TYPESCRIPT · ORIGINAL · WEBRTC</text>
+      <text x="936" y="26" text-anchor="end" fill="#2BA676" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.05em">RELEASES &amp; SRC ↗</text>
+      <text x="504" y="52" fill="#F4F6F9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="17">AeroDesk Pro</text>
+      <text x="504" y="73" fill="#98A6B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">PC-to-PC remote desktop, window streaming &amp; encrypted P2P file transfer.</text>
+      <line x1="480" y1="0" x2="480" y2="92" stroke="#1E2836" stroke-width="1"/>
+    </g>
+  
+    <g>
+      <rect x="0" y="92" width="480" height="92" fill="#080B10"/>
+      <rect x="0" y="92" width="480" height="2" fill="#3178C6"/>
+      <text x="24" y="118" fill="#98A6B8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.06em">PYTHON · FORK · OLLAMA</text>
+      <text x="456" y="118" text-anchor="end" fill="#3178C6" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.05em">VOICE &amp; LLM ↗</text>
+      <text x="24" y="144" fill="#F4F6F9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="17">Open Ultron</text>
+      <text x="24" y="165" fill="#98A6B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">Local-first voice AI assistant with wake-word HUD &amp; hybrid model fallback.</text>
+      
+    </g>
+  
+    <g>
+      <rect x="480" y="92" width="480" height="92" fill="#0E141C"/>
+      <rect x="480" y="92" width="480" height="2" fill="#9D7BFF"/>
+      <text x="504" y="118" fill="#98A6B8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.06em">KOTLIN · ORIGINAL · ANDROID</text>
+      <text x="936" y="118" text-anchor="end" fill="#9D7BFF" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.05em">ANDROID / APK ↗</text>
+      <text x="504" y="144" fill="#F4F6F9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="17">Ultron Android Assistant</text>
+      <text x="504" y="165" fill="#98A6B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">Native local-first Android personal AI assistant for on-device workflows.</text>
+      <line x1="480" y1="92" x2="480" y2="184" stroke="#1E2836" stroke-width="1"/>
+    </g>
+  
+    <g>
+      <rect x="0" y="184" width="480" height="92" fill="#0E141C"/>
+      <rect x="0" y="184" width="480" height="2" fill="#00D1E8"/>
+      <text x="24" y="210" fill="#98A6B8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.06em">TYPESCRIPT · FORK · MULTI-AGENT</text>
+      <text x="456" y="210" text-anchor="end" fill="#00D1E8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.05em">AUTOMATION ↗</text>
+      <text x="24" y="236" fill="#F4F6F9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="17">OpenMausBot</text>
+      <text x="24" y="257" fill="#98A6B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">Multi-agent desktop chat experience paired with a virtual machine environment.</text>
+      
+    </g>
+  
+    <g>
+      <rect x="480" y="184" width="480" height="92" fill="#080B10"/>
+      <rect x="480" y="184" width="480" height="2" fill="#F5B73B"/>
+      <text x="504" y="210" fill="#98A6B8" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.06em">JAVASCRIPT · ORIGINAL · WEB</text>
+      <text x="936" y="210" text-anchor="end" fill="#F5B73B" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="10" letter-spacing="0.05em">WEB &amp; PWAS ↗</text>
+      <text x="504" y="236" fill="#F4F6F9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="17">PWA Builder</text>
+      <text x="504" y="257" fill="#98A6B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">Progressive Web App manifests, service workers &amp; installable web utilities.</text>
+      <line x1="480" y1="184" x2="480" y2="276" stroke="#1E2836" stroke-width="1"/>
+    </g>
+  
+  <rect x="0.5" y="0.5" width="959" height="275" fill="none" stroke="#1E2836" stroke-width="1"/>
+</svg>
